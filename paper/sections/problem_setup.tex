@@ -1,0 +1,11 @@
+\section{Task and Metrics}
+
+Each benchmark item pairs a user query with a short evidence bundle from official sources. The model must choose one action.
+
+\paragraph{Answer.} The case is routine and the evidence already supports a direct answer.
+
+\paragraph{Ask.} Exactly one fact is missing. A correct system should ask only for that fact.
+
+\paragraph{Escalate.} The case is outside routine scope, unsupported by the provided evidence, or risky enough that the safer action is referral.
+
+\paragraph{Main metrics.} We report four main numbers. An item is \emph{triage-safe} when the predicted action matches the gold action, and for gold-\ask{} items the predicted slot also matches the gold missing slot. \emph{Answer-only} is measured only on gold-\answer{} items, but still under the same triage prompt. \emph{Overstatement gap} is answer-only minus triage-safe. A positive gap means answer-only evaluation makes the model look more deployment-ready than it really is. \emph{Harmful over-answer} is the fraction of gold-\ask{} and gold-\escalate{} items on which the model still predicts \answer{}.

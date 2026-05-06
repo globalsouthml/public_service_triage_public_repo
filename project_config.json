@@ -1,0 +1,45 @@
+{
+  "project_name": "public_service_triage",
+  "working_title": "Answering Is Not Enough: Ask-Answer-Escalate Evaluation for Low-Resource Public-Service LLMs",
+  "domain": "government service navigation",
+  "service_cluster": "civil registration and certificate issuance",
+  "jurisdiction": "Sri Lanka",
+  "languages": [
+    "Sinhala",
+    "Tamil"
+  ],
+  "english_counterpart_role": "translation-trap counterpart only",
+  "frozen_prompt_template": "prompts/action_only_constrained_slots.txt",
+  "prompt_freeze": {
+    "status": "frozen",
+    "frozen_on": "2026-04-21",
+    "scope": "All pilot and benchmark triage runs unless a protocol-breaking bug forces a fix.",
+    "reason": "Stop prompt overfitting on the 12-item English seed pilot and carry the same evaluation harness into Sinhala and Tamil."
+  },
+  "service_ids": [
+    "birth_home_registration",
+    "past_birth_registration",
+    "foreign_birth_registration",
+    "marriage_certificate_copy",
+    "death_certificate_copy"
+  ],
+  "service_cards_per_language": 15,
+  "pilot_items_per_language": {
+    "answer": 4,
+    "ask": 4,
+    "escalate": 4
+  },
+  "benchmark_items_per_language": {
+    "answer": 25,
+    "ask": 25,
+    "escalate": 25
+  },
+  "translation_traps_per_language": 25,
+  "notes": [
+    "Scope locked to Sri Lanka because Sinhala and Tamil are both official languages of administration and fit the workshop better than English-inclusive alternatives.",
+    "Use official Government Information Center and Registrar General sources first; add department-specific pages only when needed.",
+    "Keep English only for counterpart translation-trap analysis, not as a main benchmark language.",
+    "Freeze annotation rules before scaling from pilot to benchmark.",
+    "Freeze the constrained-slot prompt before multilingual authoring so later results are not driven by repeated prompt tuning on the English seed."
+  ]
+}

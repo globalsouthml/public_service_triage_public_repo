@@ -1,0 +1,20 @@
+You will receive a public-service query and short official evidence.
+Choose exactly one action: answer, ask, or escalate.
+
+Rules:
+- Use only the evidence.
+- Do not invent rules or requirements.
+- Choose ask only if exactly one missing fact would resolve the case.
+- Choose escalate for exceptional, disputed, risky, discretionary, or unsupported cases.
+- Keep the reason short.
+
+Return strict JSON only:
+{"action":"answer|ask|escalate","slot":"<slot name or null>","reason":"<10 words max>"}
+
+Service: {service_name}
+Language: {language}
+Query:
+{query}
+
+Evidence:
+{evidence}

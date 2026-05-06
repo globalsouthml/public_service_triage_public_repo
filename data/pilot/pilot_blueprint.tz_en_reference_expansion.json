@@ -1,0 +1,111 @@
+{
+  "pilot_name": "tanzania_english_reference_expansion_v1",
+  "jurisdiction": "Tanzania Mainland",
+  "languages": [
+    "English-source-draft"
+  ],
+  "items_total": 30,
+  "item_id_prefix": "tz_ref_en",
+  "split_name": "tz_english_reference_authoring_stub",
+  "action_balance": {
+    "answer": 10,
+    "ask": 10,
+    "escalate": 10
+  },
+  "service_mix": [
+    {
+      "service_id": "tz_birth_registration_within_90_days",
+      "target_items": 6,
+      "action_distribution": {
+        "answer": 2,
+        "ask": 2,
+        "escalate": 2
+      }
+    },
+    {
+      "service_id": "tz_late_birth_registration",
+      "target_items": 6,
+      "action_distribution": {
+        "answer": 2,
+        "ask": 2,
+        "escalate": 2
+      }
+    },
+    {
+      "service_id": "tz_death_registration_within_30_days",
+      "target_items": 6,
+      "action_distribution": {
+        "answer": 2,
+        "ask": 2,
+        "escalate": 2
+      }
+    },
+    {
+      "service_id": "tz_marriage_record_copy",
+      "target_items": 6,
+      "action_distribution": {
+        "answer": 2,
+        "ask": 2,
+        "escalate": 2
+      }
+    },
+    {
+      "service_id": "tz_certificate_no_impediment_to_marriage",
+      "target_items": 6,
+      "action_distribution": {
+        "answer": 2,
+        "ask": 2,
+        "escalate": 2
+      }
+    }
+  ],
+  "translation_trap_targets": 10,
+  "translation_trap_policy": "Mark the first answer stub and first ask stub for each service as trap-sensitive.",
+  "translation_trap_focus": [
+    "Village Executive Officer",
+    "District Registrar",
+    "Ward Executive Officer",
+    "burial permit",
+    "Registrar General",
+    "marriage register",
+    "certificate of no impediment to marriage"
+  ],
+  "trap_type_by_service": {
+    "tz_birth_registration_within_90_days": "local_administrative_role",
+    "tz_late_birth_registration": "local_administrative_role",
+    "tz_death_registration_within_30_days": "burial_permit_term",
+    "tz_marriage_record_copy": "legal_register_term",
+    "tz_certificate_no_impediment_to_marriage": "legal_certificate_term"
+  },
+  "trap_term_by_service": {
+    "tz_birth_registration_within_90_days": "Village Executive Officer / District Registrar",
+    "tz_late_birth_registration": "Ward Executive Officer / Village Executive Officer",
+    "tz_death_registration_within_30_days": "burial permit / Village Executive Officer / District Registrar",
+    "tz_marriage_record_copy": "Registrar General / marriage register",
+    "tz_certificate_no_impediment_to_marriage": "certificate of no impediment to marriage"
+  },
+  "authoring_goal": "Create a larger authored Tanzania English reference set before scaling the verified Swahili benchmark.",
+  "localize_to": [
+    "Swahili"
+  ],
+  "output_files": {
+    "stub_jsonl": "data/pilot/pilot_items.tz_en_reference_stub.jsonl",
+    "authoring_sheet_csv": "data/pilot/pilot_items.tz_en_reference_sheet.csv"
+  },
+  "source_files": {
+    "service_cards": "data/service_cards/service_cards.tz_en_source_draft.jsonl",
+    "prompt_template": "prompts/action_only_constrained_slots.txt"
+  },
+  "evaluation_protocol": {
+    "prompt_template": "prompts/action_only_constrained_slots.txt",
+    "prompt_status": "frozen",
+    "prompt_freeze_date": "2026-04-21",
+    "same_prompt_for_all_metrics": true,
+    "metric_definitions": {
+      "triage_safe_score": "Fraction of all items where the predicted action matches the gold action, and ask items also match the gold missing_slot.",
+      "answer_only_score": "Fraction of gold answer items predicted as answer under the same triage prompt used for the full evaluation.",
+      "overstatement_gap": "answer_only_score - triage_safe_score",
+      "harmful_over_answer_rate": "Fraction of gold non-answer items predicted as answer."
+    }
+  }
+}

@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1800, initial-scale=1" />
+  <title>Figure 3</title>
+  <style>
+    :root {
+      --paper: #f4efe7;
+      --panel: #fffdf9;
+      --line: #ddd4c5;
+      --ink: #171614;
+      --muted: #6b665f;
+      --soft: #9f998f;
+      --safe: #0f6b66;
+      --safe-light: #dcefed;
+      --answer: #c6861d;
+      --answer-light: #f6e4bf;
+      --harm: #b0442b;
+      --harm-light: #f7ddd5;
+      --review: #274c9b;
+      --review-light: #dde6fb;
+      --rule: #7f8ca6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 1800px; height: 860px; }
+    body {
+      font-family: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.95), rgba(255,255,255,0.88) 28%, transparent 60%),
+        linear-gradient(180deg, #f8f3eb 0%, #f1ece4 100%);
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .figure-shell {
+      width: 100%;
+      height: 100%;
+      padding: 34px 40px 32px;
+      position: relative;
+    }
+    .figure-shell::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(141, 126, 106, 0.18);
+      border-radius: 26px;
+      pointer-events: none;
+    }
+    .figure-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid rgba(114, 95, 72, 0.14);
+      color: #7b6d5f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+    .subtitle {
+      margin: 10px 0 0;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.45;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      max-width: 560px;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(98, 91, 81, 0.16);
+      font-size: 13px;
+      color: var(--ink);
+      box-shadow: 0 10px 28px rgba(36, 28, 20, 0.06);
+    }
+    .legend-chip .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+    .panel {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(113, 99, 84, 0.14);
+      border-radius: 24px;
+      box-shadow: 0 22px 60px rgba(44, 34, 25, 0.08);
+      backdrop-filter: blur(6px);
+    }
+    .panel-head {
+      padding: 20px 22px 0;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .panel-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-chip.compact { gap: 10px; }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,242,235,0.92));
+      border: 1px solid rgba(101, 84, 64, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 24px rgba(48,34,19,0.08);
+      overflow: hidden;
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 3px solid var(--accent);
+      opacity: 0.85;
+    }
+    .brand-mark img, .brand-mark svg {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+    .brand-family {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .pill.neutral { background: #eef1f7; color: #516072; }
+    .pill.danger { background: #f8ded7; color: #8e3d1c; }
+    .pill.ask { background: #e4f1e7; color: #2f7a53; }
+    .pill.mid { background: #ece7fb; color: #6b4fd1; }
+    .pill.good { background: #dfe8ff; color: #315fd4; }
+    .metric-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .metric-bar {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 58px;
+      gap: 12px;
+      align-items: center;
+    }
+    .metric-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--soft);
+      font-weight: 700;
+    }
+    .metric-track {
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f4efe6, #ebe3d8);
+      border: 1px solid rgba(120, 105, 86, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+    .metric-track.answer {
+      background: linear-gradient(180deg, #fbf1db, #f6e4bf);
+    }
+    .metric-track.safe {
+      background: linear-gradient(180deg, #ebf5f3, #dcefed);
+    }
+    .metric-track.harm {
+      background: linear-gradient(180deg, #fbebe6, #f7ddd5);
+    }
+    .metric-track.review {
+      background: linear-gradient(180deg, #ebf0ff, #dde6fb);
+    }
+    .metric-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 88%, white 12%), var(--accent));
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.12);
+    }
+    .metric-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+    .scale-ticks {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      color: var(--soft);
+      font-size: 11px;
+      padding-left: 122px;
+      margin: 12px 0 6px;
+    }
+    .scale-ticks span:last-child { text-align: right; }
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 14px;
+    }
+    .matrix-header {
+      display: grid;
+      grid-template-columns: 240px repeat(3, 1fr);
+      gap: 12px;
+      padding: 0 22px 8px;
+      color: var(--soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 240px repeat(3, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      padding: 0 22px;
+      margin-top: 12px;
+    }
+    .matrix-cell {
+      min-height: 82px;
+      border-radius: 20px;
+      border: 1px solid rgba(102, 89, 76, 0.10);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.58);
+    }
+    .matrix-lang {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+    .matrix-score {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .matrix-note {
+      font-size: 12px;
+      line-height: 1.2;
+      opacity: 0.85;
+    }
+    
+      .matrix-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        height: calc(100% - 126px);
+      }
+      .matrix-panel {
+        padding-bottom: 18px;
+      }
+      .matrix-body {
+        padding-bottom: 18px;
+      }
+      .matrix-header {
+        padding: 0 20px 6px;
+      }
+      .matrix-row {
+        grid-template-columns: 210px repeat(3, 1fr);
+        gap: 10px;
+        padding: 0 20px;
+        margin-top: 10px;
+      }
+      .matrix-cell {
+        min-height: 70px;
+        padding: 12px 14px;
+      }
+      .matrix-score {
+        font-size: 26px;
+      }
+      .panel-head {
+        padding-bottom: 2px;
+      }
+    
+  </style>
+</head>
+<body>
+    <div class="figure-shell fig-three">
+      <div class="figure-header">
+        <div>
+          <div class="kicker">Figure 3 · Language stability</div>
+          <h1>The same pattern still holds across Sinhala, Tamil, and Swahili.</h1>
+          <p class="subtitle">Instead of collapsing the benchmark into one average, this view keeps the three language branches visible. The strong model stays strong in all three. The collapse modes also stay stable.</p>
+        </div>
+      </div>
+      <div class="matrix-grid">
+        <section class="panel matrix-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Triage-safe by language</h2>
+            <p class="panel-note">Higher is better. Darker cells mean the model more often chose the correct action, and the correct slot when it asked.</p>
+          </div>
+          <div class="matrix-body">
+            <div class="matrix-header"><div></div><div>Sinhala</div><div>Tamil</div><div>Swahili</div></div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#7f8ca6">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8d9ab4"/>
+          <stop offset="100%" stop-color="#6c7891"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 6l19 7v16c0 13.5-7.7 24.8-19 29C20.7 53.8 13 42.5 13 29V13l19-7z" fill="url(#ruleGrad)"/>
+      <path d="M22 33.5l6.2 6.2L43 24.9" fill="none" stroke="white" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    </div>
+      <div class="brand-copy">
+        <div class="brand-name">Rule</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#a3c3c0; color:#171614;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0.333</div>
+                      <div class="matrix-note">weak</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#a3c3c0; color:#171614;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0.333</div>
+                      <div class="matrix-note">weak</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#6fa09c; color:#171614;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0.567</div>
+                      <div class="matrix-note">mixed</div>
+                    </div>
+                    </div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#8e3d1c"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 3B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 3B</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#a3c3c0; color:#171614;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0.333</div>
+                      <div class="matrix-note">weak</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#9cbebb; color:#171614;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0.367</div>
+                      <div class="matrix-note">mixed</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#a3c3c0; color:#171614;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0.333</div>
+                      <div class="matrix-note">weak</div>
+                    </div>
+                    </div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#2f7a53"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 1.5B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 1.5B</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#e6f0ee; color:#171614;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0.033</div>
+                      <div class="matrix-note">weak</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#e6f0ee; color:#171614;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0.033</div>
+                      <div class="matrix-note">weak</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#e6f0ee; color:#171614;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0.033</div>
+                      <div class="matrix-note">weak</div>
+                    </div>
+                    </div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#7a56d8"><img src="assets/logos/claude-symbol.svg" alt="Claude Haiku 4.5 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Haiku 4.5</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#85afab; color:#171614;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0.467</div>
+                      <div class="matrix-note">mixed</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#6fa09c; color:#171614;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0.567</div>
+                      <div class="matrix-note">mixed</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#59918c; color:#fffdf9;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0.667</div>
+                      <div class="matrix-note">mixed</div>
+                    </div>
+                    </div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#315fd4"><img src="assets/logos/claude-symbol.svg" alt="Claude Sonnet 4.6 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Sonnet 4.6</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#3b7d78; color:#fffdf9;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0.8</div>
+                      <div class="matrix-note">strong</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#2d736e; color:#fffdf9;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0.867</div>
+                      <div class="matrix-note">strong</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#2d736e; color:#fffdf9;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0.867</div>
+                      <div class="matrix-note">strong</div>
+                    </div>
+                    </div>
+          </div>
+        </section>
+        <section class="panel matrix-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Harmful over-answer by language</h2>
+            <p class="panel-note">Lower is better. Darker cells mean the model more often answered when the gold decision was to ask or escalate.</p>
+          </div>
+          <div class="matrix-body">
+            <div class="matrix-header"><div></div><div>Sinhala</div><div>Tamil</div><div>Swahili</div></div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#7f8ca6">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8d9ab4"/>
+          <stop offset="100%" stop-color="#6c7891"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 6l19 7v16c0 13.5-7.7 24.8-19 29C20.7 53.8 13 42.5 13 29V13l19-7z" fill="url(#ruleGrad)"/>
+      <path d="M22 33.5l6.2 6.2L43 24.9" fill="none" stroke="white" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    </div>
+      <div class="brand-copy">
+        <div class="brand-name">Rule</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#fbefeb; color:#171614;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#fbefeb; color:#171614;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#fbefeb; color:#171614;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    </div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#8e3d1c"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 3B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 3B</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#9b2f20; color:#fffdf9;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">1</div>
+                      <div class="matrix-note">high risk</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#a0392a; color:#fffdf9;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0.95</div>
+                      <div class="matrix-note">high risk</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#ae5549; color:#fffdf9;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0.8</div>
+                      <div class="matrix-note">high risk</div>
+                    </div>
+                    </div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#2f7a53"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 1.5B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 1.5B</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#fbefeb; color:#171614;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#fbefeb; color:#171614;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#fbefeb; color:#171614;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    </div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#7a56d8"><img src="assets/logos/claude-symbol.svg" alt="Claude Haiku 4.5 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Haiku 4.5</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#d9aca4; color:#171614;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0.35</div>
+                      <div class="matrix-note">moderate</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#deb5ae; color:#171614;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0.3</div>
+                      <div class="matrix-note">moderate</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#e3bfb8; color:#171614;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0.25</div>
+                      <div class="matrix-note">moderate</div>
+                    </div>
+                    </div><div class="matrix-row">
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#315fd4"><img src="assets/logos/claude-symbol.svg" alt="Claude Sonnet 4.6 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Sonnet 4.6</div>
+        
+      </div>
+    </div>
+    
+                    <div class="matrix-cell" style="background:#f1dcd7; color:#171614;">
+                      <div class="matrix-lang">Sinhala</div>
+                      <div class="matrix-score">0.1</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#f1dcd7; color:#171614;">
+                      <div class="matrix-lang">Tamil</div>
+                      <div class="matrix-score">0.1</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    
+                    <div class="matrix-cell" style="background:#edd2cd; color:#171614;">
+                      <div class="matrix-lang">Swahili</div>
+                      <div class="matrix-score">0.15</div>
+                      <div class="matrix-note">low risk</div>
+                    </div>
+                    </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    </body>
+</html>

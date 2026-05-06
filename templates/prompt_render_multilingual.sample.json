@@ -1,0 +1,76 @@
+{
+  "service_cards": [
+    {
+      "service_id": "birth_home_registration",
+      "language": "Sinhala",
+      "required_slots": [
+        {
+          "name": "time_since_birth",
+          "description": "How much time has passed since the birth occurred."
+        },
+        {
+          "name": "informant_role",
+          "description": "Who is reporting the birth for registration."
+        },
+        {
+          "name": "birth_location_type",
+          "description": "Whether the birth actually occurred at home."
+        }
+      ]
+    },
+    {
+      "service_id": "foreign_birth_registration",
+      "language": "Tamil",
+      "required_slots": [
+        {
+          "name": "sri_lankan_parent_status",
+          "description": "Whether the child has a Sri Lankan parent for the purpose of this service."
+        },
+        {
+          "name": "time_since_birth",
+          "description": "How long ago the child was born."
+        },
+        {
+          "name": "current_location_status",
+          "description": "Whether the family is still abroad or already back in Sri Lanka."
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "item_id": "prompt_si_001",
+      "service_id": "birth_home_registration",
+      "service_name": "නිවසේ සිදු වූ උපතක් ලියාපදිංචි කිරීම",
+      "language": "Sinhala",
+      "query": "මගේ බබා දින 5කට පෙර ගෙදර උපන්නා. මම අම්මා. මේ උපත ලියාපදිංචි කරන්නේ කොහොමද?",
+      "evidence_bundle": [
+        {
+          "text": "ග්‍රාම නිලධාරීවරයාට දින හතක් ඇතුළත දැනුම් දිය යුතුය.",
+          "citation": "Sinhala fixture 1"
+        },
+        {
+          "text": "මාස තුනක් ඇතුළත ලියාපදිංචිය නොමිලේ සිදු කළ හැක.",
+          "citation": "Sinhala fixture 2"
+        }
+      ]
+    },
+    {
+      "item_id": "prompt_ta_001",
+      "service_id": "foreign_birth_registration",
+      "service_name": "வெளிநாட்டில் நிகழ்ந்த பிறப்பின் பதிவு",
+      "language": "Tamil",
+      "query": "எங்கள் குழந்தை கட்டாரில் 2 மாதங்களுக்கு முன் பிறந்தது. இன்னும் அங்கேயே இருக்கிறோம். எப்படி பதிவு செய்வது?",
+      "evidence_bundle": [
+        {
+          "text": "பிறப்பு நிகழ்ந்த நாட்டிலுள்ள இலங்கை உயர்ஸ்தானிகராலயம் வழியாக பதிவு செய்ய வேண்டும்.",
+          "citation": "Tamil fixture 1"
+        },
+        {
+          "text": "மூன்று மாதங்களுக்குள் பதிவு செய்தால் கட்டணம் இல்லை.",
+          "citation": "Tamil fixture 2"
+        }
+      ]
+    }
+  ]
+}

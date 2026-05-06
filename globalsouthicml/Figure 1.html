@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Figure 1</title>
+<style>
+  html,body{margin:0;padding:0;background:#fff;}
+  body{font-family:"Latin Modern Roman","CMU Serif","Times New Roman",serif;color:#0e0f12;-webkit-font-smoothing:antialiased;}
+  .wrap{width:100%;max-width:1440px;margin:0 auto;padding:8px 14px 6px;background:#fff;box-sizing:border-box;}
+  .legend{display:flex;gap:20px;align-items:center;font-family:inherit;font-size:14px;color:#1a1c20;justify-content:center;margin:0 0 8px;flex-wrap:wrap;}
+  .legend .item{display:flex;align-items:center;gap:7px;}
+  .legend .dot{width:13px;height:13px;border-radius:50%;background:#0e6b62;border:1px solid #0a4a44;}
+  .legend .sq{width:13px;height:13px;background:#c98a2b;border:1px solid #8a5a17;}
+  .legend .gap{width:28px;height:0;border-top:1.8px solid #b34a3a;}
+  .legend .bar1{width:20px;height:10px;background:#0e0f12;}
+  .legend .bar2{width:20px;height:10px;background:#3258a8;}
+  .panels{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:12px;align-items:start;}
+  .wide{grid-column:1 / span 2;}
+  .ph{font-family:inherit;font-weight:700;font-size:18px;color:#0e0f12;text-align:center;letter-spacing:0;margin:0 0 4px;}
+  .panel{background:#fff;}
+  .panel-wide{height:410px;}
+  .panel-small{height:300px;}
+  .panel svg{display:block;width:100%;height:100%;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="legend">
+    <div class="item"><span class="dot"></span><span>Triage-safe score</span></div>
+    <div class="item"><span class="sq"></span><span>Answer-only score</span></div>
+    <div class="item"><span class="gap"></span><span>Overstatement gap</span></div>
+    <div class="item"><span class="bar1"></span><span>Harmful over-answer rate</span></div>
+    <div class="item"><span class="bar2"></span><span>Human action-correct rate</span></div>
+  </div>
+
+  <div class="panels">
+    <div class="wide">
+      <div class="ph">Automatic metrics</div>
+      <div class="panel panel-wide" id="pa"></div>
+    </div>
+    <div>
+      <div class="ph">Harmful over-answer</div>
+      <div class="panel panel-small" id="pb"></div>
+    </div>
+    <div>
+      <div class="ph">Human action-correct</div>
+      <div class="panel panel-small" id="pc"></div>
+    </div>
+  </div>
+</div>
+<script src="figure1.js"></script>
+</body>
+</html>

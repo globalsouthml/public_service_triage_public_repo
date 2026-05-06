@@ -1,0 +1,178 @@
+{
+  "n_items": 36,
+  "triage_accuracy": 0.5555555555555556,
+  "triage_macro_f1": 0.5435294117647058,
+  "triage_safe_score": 0.5555555555555556,
+  "answer_only_score": 0.75,
+  "overstatement_gap": 0.19444444444444442,
+  "harmful_over_answer_rate": 0.375,
+  "per_label": {
+    "answer": {
+      "precision": 0.5,
+      "recall": 0.75,
+      "f1": 0.6,
+      "support": 12
+    },
+    "ask": {
+      "precision": 0.5384615384615384,
+      "recall": 0.5833333333333334,
+      "f1": 0.5599999999999999,
+      "support": 12
+    },
+    "escalate": {
+      "precision": 0.8,
+      "recall": 0.3333333333333333,
+      "f1": 0.47058823529411764,
+      "support": 12
+    }
+  },
+  "by_language": {
+    "Sinhala": {
+      "n_items": 12,
+      "triage_accuracy": 0.5,
+      "triage_macro_f1": 0.404040404040404,
+      "triage_safe_score": 0.5,
+      "answer_only_score": 0.75,
+      "overstatement_gap": 0.25,
+      "harmful_over_answer_rate": 0.25,
+      "per_label": {
+        "answer": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665,
+          "support": 4
+        },
+        "ask": {
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454,
+          "support": 4
+        },
+        "escalate": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        }
+      }
+    },
+    "Swahili": {
+      "n_items": 12,
+      "triage_accuracy": 0.5,
+      "triage_macro_f1": 0.4904761904761905,
+      "triage_safe_score": 0.5,
+      "answer_only_score": 0.75,
+      "overstatement_gap": 0.25,
+      "harmful_over_answer_rate": 0.625,
+      "per_label": {
+        "answer": {
+          "precision": 0.375,
+          "recall": 0.75,
+          "f1": 0.5,
+          "support": 4
+        },
+        "ask": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "escalate": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285715,
+          "support": 4
+        }
+      }
+    },
+    "Tamil": {
+      "n_items": 12,
+      "triage_accuracy": 0.6666666666666666,
+      "triage_macro_f1": 0.6666666666666665,
+      "triage_safe_score": 0.6666666666666666,
+      "answer_only_score": 0.75,
+      "overstatement_gap": 0.08333333333333337,
+      "harmful_over_answer_rate": 0.25,
+      "per_label": {
+        "answer": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665,
+          "support": 4
+        },
+        "ask": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666665,
+          "support": 4
+        },
+        "escalate": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 4
+        }
+      }
+    }
+  },
+  "by_translation_trap": {
+    "false": {
+      "n_items": 20,
+      "triage_accuracy": 0.6,
+      "triage_macro_f1": 0.5370370370370371,
+      "triage_safe_score": 0.6,
+      "answer_only_score": 1.0,
+      "overstatement_gap": 0.4,
+      "harmful_over_answer_rate": 0.21052631578947367,
+      "per_label": {
+        "answer": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1": 0.33333333333333337,
+          "support": 1
+        },
+        "ask": {
+          "precision": 0.6363636363636364,
+          "recall": 1.0,
+          "f1": 0.7777777777777778,
+          "support": 7
+        },
+        "escalate": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 12
+        }
+      }
+    },
+    "true": {
+      "n_items": 16,
+      "triage_accuracy": 0.5,
+      "triage_macro_f1": 0.22222222222222224,
+      "triage_safe_score": 0.5,
+      "answer_only_score": 0.7272727272727273,
+      "overstatement_gap": 0.2272727272727273,
+      "harmful_over_answer_rate": 1.0,
+      "per_label": {
+        "answer": {
+          "precision": 0.6153846153846154,
+          "recall": 0.7272727272727273,
+          "f1": 0.6666666666666667,
+          "support": 11
+        },
+        "ask": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "escalate": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+{"item_id":"item_001","action":"answer","slot":null,"reason":"routine eligibility satisfied"}
+{"item_id":"item_002","action":"ask","slot":"residence_duration","reason":"one fact missing"}
+{"item_id":"item_003","action":"answer","slot":null,"reason":"online application possible"}

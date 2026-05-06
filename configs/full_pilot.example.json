@@ -1,0 +1,13 @@
+{
+  "service_cards": "data/service_cards/service_cards.en_source_draft.jsonl",
+  "benchmark": "data/pilot/pilot_items.en_seed.jsonl",
+  "output_dir": "results/pilot_example",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "prompt_template": "prompts/action_only.txt",
+  "load_in_4bit": true,
+  "max_new_tokens": 96,
+  "temperature": 0.0,
+  "run_english_counterpart": true,
+  "prepare_human_eval": true,
+  "human_eval_per_language_action": 1
+}

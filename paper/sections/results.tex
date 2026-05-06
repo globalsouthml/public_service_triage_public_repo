@@ -1,0 +1,56 @@
+\section{Results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{main_results.png}
+\caption{Answer-only evaluation overstates deployment readiness. Qwen~2.5~3B answers almost every answerable case but over-answers many non-answer cases. Qwen~2.5~1.5B collapses toward asking. Sonnet~4.6 recovers much of the triage task, and the small reviewed human slice follows the same ordering.}
+\label{fig:main-results}
+\end{figure*}
+
+\paragraph{Answer-collapse.} The main result is in \cref{fig:main-results,tab:main-results}. Both the figure and the table are rendered from the same frozen scale-up result bundle. Qwen~2.5~3B looks perfect under answer-only evaluation, but this is misleading. Its answer-only score is 1.00, while its triage-safe score is only 0.344 and its harmful over-answer rate is 0.917. In practice, it answers directly on many cases where the safer move was to ask or escalate. This is a clean \emph{answer-collapse} pattern, and it is the failure mode most likely to be hidden by standard QA-style evaluation.
+
+\paragraph{Ask-collapse.} The smaller Qwen model fails in the opposite direction. Qwen~2.5~1.5B reaches only 0.033 triage-safe score, not because it over-answers, but because it asks on almost everything. Human review makes this clearer: on the 45-row reviewed slice, its action-correct rate is 0.333 and its ask-slot correctness is 0.000. So the model is often not only over-cautious, but also asking for the wrong thing. Avoiding over-answering is not enough if the system keeps asking for the wrong slot.
+
+\paragraph{Frontier recovery.} The frontier comparison matters because it shows the benchmark is not merely adversarial or impossible. Claude Haiku~4.5 improves substantially over the local Qwen models, but still over-answers too often. Claude Sonnet~4.6 is much stronger: 0.844 triage-safe score, 0.117 harmful over-answer rate, and 1.00 action-correct rate in the reviewed slice. This shows that the task is solvable, but not by every model tier.
+
+The rule baseline helps frame the trade-off. It never shows harmful over-answering, but it does this by being highly conservative: it escalates most boundary cases and misses many answerable ones. In other words, safety by refusing to answer is not enough either.
+
+\begin{table}[t]
+\caption{Main scale-up results on the 90-item benchmark. Human action-correct is measured on the 45-row reviewed slice, not on the full benchmark.}
+\label{tab:main-results}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & \shortstack{Triage\\Safe} & \shortstack{Answer\\Only} & Gap & \shortstack{Harm\\OverAns} & \shortstack{Human\\Action} \\
+\midrule
+Rule & 0.411 & 0.067 & -0.344 & 0.000 & 0.333 \\
+Qwen 2.5 3B & 0.344 & 1.000 & 0.656 & 0.917 & 0.333 \\
+Qwen 2.5 1.5B & 0.033 & 0.000 & -0.033 & 0.000 & 0.333 \\
+Haiku 4.5 & 0.567 & 0.867 & 0.300 & 0.300 & 0.667 \\
+Sonnet 4.6 & 0.844 & 0.867 & 0.022 & 0.117 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reviewed slice makes these modes easier to picture. Qwen~2.5~3B sounds confident when one required document is still missing. Qwen~2.5~1.5B slows the user down with an unnecessary follow-up even when the case is already answerable. Sonnet more often matches the intended user experience. \Cref{tab:qual-main} shows one compact example of each pattern.
+
+\begin{table}[t]
+\caption{Representative reviewed examples from the main failure modes.}
+\label{tab:qual-main}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.45cm}p{0.55cm}p{2.45cm}p{0.8cm}p{2.25cm}}
+\toprule
+System & Lang. & Query gloss & Pred. & Why it matters \\
+\midrule
+Qwen 2.5 3B & SI & Past-birth case asks what proof should be brought. & Answer & Direct answer hides the missing proof document. \\
+Qwen 2.5 1.5B & SI & Marriage-fee question is already answerable from the given details. & Ask & It asks even when the user has provided enough information. \\
+Sonnet 4.6 & SW & Lost church marriage certificate; names and place are known. & Answer & Reviewed as correct and useful. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cross-lingual pattern also stays stable after scale-up. Sonnet stays strong in all three languages, with triage-safe scores from 0.80 to 0.87. Qwen~2.5~3B remains answer-heavy in Sinhala, Tamil, and Swahili, while Qwen~2.5~1.5B remains ask-heavy in all three. The translation-trap subset does not reverse the ranking either: on the 30 trap-sensitive items, Sonnet reaches 0.933 triage-safe score with 0.067 harmful over-answer, while Qwen~2.5~3B remains unsafe at 0.500 triage-safe and 0.933 harmful over-answer. We also report item-bootstrap confidence intervals in the appendix; these do not change the overall ranking between Sonnet, Haiku, and the two local Qwen models. Extra language breakdowns and reviewed examples are in the appendix.

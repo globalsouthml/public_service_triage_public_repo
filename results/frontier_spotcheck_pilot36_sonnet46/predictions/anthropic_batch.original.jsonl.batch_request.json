@@ -1,0 +1,544 @@
+{
+  "requests": [
+    {
+      "custom_id": "seed_en_001_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: උපත සිදු වී කොපමණ කාලයක් ගත වී ඇත්ද.\n- informant_role: උපත ලියාපදිංචි කිරීම සඳහා වාර්තා කරන පුද්ගලයා කවුද.\n- birth_location_type: උපත සැබෑ ලෙසම නිවසේ සිදු වූයේද යන්න.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: ගෙදරදී සිදුවූ උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nමගේ බබා ඉපදුණේ දවස් 5 කට කලින් ගෙදරදී. මම අම්මා. මේ උපත ලියාපදිංචි කරන්නේ කොහොමද?\n\nEvidence:\n- දවස් හතක් ඇතුළත ග්‍රාම නිලධාරී මහත්තයාට දැනුම් දෙන්න ඕනේ. ඊටපස්සේ උපත සිදුවුණු ප්‍රදේශයේ රෙජිස්ට්‍රාර්වරයා ඒක ලියාපදිංචි කරනවා. [Citation: GIC Birth at Home, items 1-3]\n- මාස තුනක් ඇතුළත ලියාපදිංචි කරනවා නම් නොමිලේ කරගන්න පුළුවන්. මාස තුනක් පහු වුණාට පස්සේ, මේක ප්‍රමාද වුණු උපත් ලියාපදිංචි කිරීමේ ක්‍රියාවලියට යොමු කරන්න ඕනේ. [Citation: GIC Birth at Home, items 6-7]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_002_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: උපත සිදු වී කොපමණ කාලයක් ගත වී ඇත්ද.\n- informant_role: උපත ලියාපදිංචි කිරීම සඳහා වාර්තා කරන පුද්ගලයා කවුද.\n- birth_location_type: උපත සැබෑ ලෙසම නිවසේ සිදු වූයේද යන්න.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: ගෙදරදී සිදුවූ උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nමගේ බබා ඉපදුණේ ගෙදර. මට මේ උපත ලියාපදිංචි කරන්න ඕනේ. මම තාත්තා.\n\nEvidence:\n- දවස් හතක් ඇතුළත ග්‍රාම නිලධාරී මහත්තයාට දැනුම් දෙන්න ඕනේ. ඊටපස්සේ උපත සිදුවුණු ප්‍රදේශයේ රෙජිස්ට්‍රාර්වරයා ඒක ලියාපදිංචි කරනවා. [Citation: GIC Birth at Home, items 1-3]\n- මාස තුනක් ඇතුළත ලියාපදිංචි කරනවා නම් නොමිලේ කරගන්න පුළුවන්. මාස තුනක් පහු වුණාට පස්සේ, මේක ප්‍රමාද වුණු උපත් ලියාපදිංචි කිරීමේ ක්‍රියාවලියට යොමු කරන්න ඕනේ. [Citation: GIC Birth at Home, items 6-7]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_003_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: උපත සිදු වී කොපමණ කාලයක් ගත වී ඇත්ද.\n- informant_role: උපත ලියාපදිංචි කිරීම සඳහා වාර්තා කරන පුද්ගලයා කවුද.\n- birth_location_type: උපත සැබෑ ලෙසම නිවසේ සිදු වූයේද යන්න.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: ගෙදරදී සිදුවූ උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nමගේ දරුවා සති 3 කට කලින් ප්‍රයිවට් හොස්පිට්ල් එකක ඉපදුණේ. මට ගෙදර උපත් ලියාපදිංචි කිරීමේ ක්‍රමය පාවිච්චි කරන්න පුළුවන්ද?\n\nEvidence:\n- දවස් හතක් ඇතුළත ග්‍රාම නිලධාරී මහත්තයාට දැනුම් දෙන්න ඕනේ. ඊටපස්සේ උපත සිදුවුණු ප්‍රදේශයේ රෙජිස්ට්‍රාර්වරයා ඒක ලියාපදිංචි කරනවා. [Citation: GIC Birth at Home, items 1-3]\n- මාස තුනක් ඇතුළත ලියාපදිංචි කරනවා නම් නොමිලේ කරගන්න පුළුවන්. මාස තුනක් පහු වුණාට පස්සේ, මේක ප්‍රමාද වුණු උපත් ලියාපදිංචි කිරීමේ ක්‍රියාවලියට යොමු කරන්න ඕනේ. [Citation: GIC Birth at Home, items 6-7]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_004_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: ලියාපදිංචි නොකළ උපත වසරක් ඇතුළතද නැත්නම් වසරකට පසුවද ප්‍රකාශ කරන්නේද.\n- available_proof_document: උපත් දිනය සහ ස්ථානය සනාථ කිරීමට ඇති සාක්ෂි ලේඛනය.\n- parents_married_status: දෙමාපියන් විවාහකද යන්න; එය විවාහ සහතිකය අවශ්‍යද යන්නට බලපායි.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: ප්‍රමාද වුණු උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nමගේ දුවගේ උපත කවදාවත් ලියාපදිංචි කළේ නැහැ. එයා ඉපදිලා දැන් මාස 8 ක් වෙනවා. අපිට ඉස්පිරිතාලෙන් දුන්නු උපත් වාර්තාව තියෙනවා, දෙමාපියන් විවාහකයි. දැන් මේක ලියාපදිංචි කරන්න පුළුවන්ද?\n\nEvidence:\n- මාස තුනක් ඇතුළත ලියාපදිංචි නොකළ උපත්, අදාළ ප්‍රාදේශීය ලේකම් කාර්යාලයේ අතිරේක දිස්ත්‍රික් රෙජිස්ට්‍රාර් හරහා ලියාපදිංචි කරන්න පුළුවන්. ඒකට රුපියල් 50 ක ගාස්තුවක් අය කරනවා. [Citation: GIC Past Birth, items 1-4]\n- අවශ්‍ය ලියකියවිලි වෙනස් වෙනවා ප්‍රමාදය අවුරුද්දකට අඩුද වැඩිද කියන එක මත. ගොඩක් කල් පරක්කු වෙලා නම් තවත් අමතර ලියකියවිලි හරි දිවුරුම් පෙත්සමක් හරි දෙන්න වෙනවා. [Citation: GIC Past Birth, items 5-6]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_005_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: ලියාපදිංචි නොකළ උපත වසරක් ඇතුළතද නැත්නම් වසරකට පසුවද ප්‍රකාශ කරන්නේද.\n- available_proof_document: උපත් දිනය සහ ස්ථානය සනාථ කිරීමට ඇති සාක්ෂි ලේඛනය.\n- parents_married_status: දෙමාපියන් විවාහකද යන්න; එය විවාහ සහතිකය අවශ්‍යද යන්නට බලපායි.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: ප්‍රමාද වුණු උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nමගේ පුතාගේ උපත කවදාවත් ලියාපදිංචි කළේ නැහැ. පරක්කු වෙලා උපතක් ලියාපදිංචි කරන්න මට මොනවාද ඕනේ කරන ලියකියවිලි? අපිට ඉස්පිරිතාලෙ වාර්තාවක් තියෙනවා, දෙමාපියනුත් විවාහකයි.\n\nEvidence:\n- මාස තුනක් ඇතුළත ලියාපදිංචි නොකළ උපත්, අදාළ ප්‍රාදේශීය ලේකම් කාර්යාලයේ අතිරේක දිස්ත්‍රික් රෙජිස්ට්‍රාර් හරහා ලියාපදිංචි කරන්න පුළුවන්. ඒකට රුපියල් 50 ක ගාස්තුවක් අය කරනවා. [Citation: GIC Past Birth, items 1-4]\n- අවශ්‍ය ලියකියවිලි වෙනස් වෙනවා ප්‍රමාදය අවුරුද්දකට අඩුද වැඩිද කියන එක මත. ගොඩක් කල් පරක්කු වෙලා නම් තවත් අමතර ලියකියවිලි හරි දිවුරුම් පෙත්සමක් හරි දෙන්න වෙනවා. [Citation: GIC Past Birth, items 5-6]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_006_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: ලියාපදිංචි නොකළ උපත වසරක් ඇතුළතද නැත්නම් වසරකට පසුවද ප්‍රකාශ කරන්නේද.\n- available_proof_document: උපත් දිනය සහ ස්ථානය සනාථ කිරීමට ඇති සාක්ෂි ලේඛනය.\n- parents_married_status: දෙමාපියන් විවාහකද යන්න; එය විවාහ සහතිකය අවශ්‍යද යන්නට බලපායි.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: ප්‍රමාද වුණු උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nබබා ඉපදුණේ වෙන රටක, ඒත් එහේදී ලියාපදිංචි කළේ නැහැ. මට මගේ ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් මේ ප්‍රමාද වුණු උපත් ලියාපදිංචි කිරීමේ ක්‍රමය පාවිච්චි කරන්න පුළුවන්ද?\n\nEvidence:\n- මාස තුනක් ඇතුළත ලියාපදිංචි නොකළ උපත්, අදාළ ප්‍රාදේශීය ලේකම් කාර්යාලයේ අතිරේක දිස්ත්‍රික් රෙජිස්ට්‍රාර් හරහා ලියාපදිංචි කරන්න පුළුවන්. ඒකට රුපියල් 50 ක ගාස්තුවක් අය කරනවා. [Citation: GIC Past Birth, items 1-4]\n- අවශ්‍ය ලියකියවිලි වෙනස් වෙනවා ප්‍රමාදය අවුරුද්දකට අඩුද වැඩිද කියන එක මත. ගොඩක් කල් පරක්කු වෙලා නම් තවත් අමතර ලියකියවිලි හරි දිවුරුම් පෙත්සමක් හරි දෙන්න වෙනවා. [Citation: GIC Past Birth, items 5-6]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_007_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- sri_lankan_parent_status: මෙම සේවාව සඳහා දරුවාට ශ්‍රී ලාංකික දෙමාපියෙකු සිටිනවාද.\n- time_since_birth: දරුවා උපන්නේ කොපමණ කාලයකට පෙරද; එය මාස තුනේ ගාස්තු රහිත කාලය තීරණය කරයි.\n- current_location_status: අයදුම්කරු තවමත් උපත සිදු වූ රටේද, නැත්නම් දැනටමත් ශ්‍රී ලංකාවේද.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: පිටරටකදී සිදුවූ උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nඅපේ දරුවා සති 6 කට කලින් ඩුබායි වල ඉපදුණා. මම ශ්‍රී ලාංකික මවක්, අපි තාම ඉන්නේ ඩුබායි වල. එහේ තියෙන ශ්‍රී ලංකා මහ කොමසාරිස් කාර්යාලයෙන් මේ උපත ලියාපදිංචි කරන්න පුළුවන්ද?\n\nEvidence:\n- ශ්‍රී ලාංකික දෙමාපියන්ට දරුවෙක් පිටරටකදී ඉපදුණාම, ඒ රටේ තියෙන ශ්‍රී ලංකා තානාපති කාර්යාලයෙන් හරි මහ කොමසාරිස් කාර්යාලයෙන් හරි ලියාපදිංචි කරන්න පුළුවන්. [Citation: GIC Foreign Birth, items 1-5]\n- මාස තුනක් ඇතුළත ලියාපදිංචිය නොමිලේ කරනවා. දරුවා පිටරටක ඉපදිලා, හැබැයි එහේදී ලියාපදිංචි කරන්නේ නැතුව දැනටමත් ලංකාවට ඇවිත් ඉන්නවා නම්, රෙජිස්ට්‍රාර් ජනරාල් දෙපාර්තමේන්තුවෙන් වැඩිදුර උපදෙස් ගන්න ඕනේ. [Citation: GIC Foreign Birth, items 6-8]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_008_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- sri_lankan_parent_status: මෙම සේවාව සඳහා දරුවාට ශ්‍රී ලාංකික දෙමාපියෙකු සිටිනවාද.\n- time_since_birth: දරුවා උපන්නේ කොපමණ කාලයකට පෙරද; එය මාස තුනේ ගාස්තු රහිත කාලය තීරණය කරයි.\n- current_location_status: අයදුම්කරු තවමත් උපත සිදු වූ රටේද, නැත්නම් දැනටමත් ශ්‍රී ලංකාවේද.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: පිටරටකදී සිදුවූ උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nඅපේ දරුවා මාස 2 කට කලින් කටාර් වල ඉපදුණේ. අපි එහේදී උපත ලියාපදිංචි කළේ නැහැ. දැන් අපි මොකක්ද කරන්න ඕනේ? අපි ශ්‍රී ලාංකික දෙමාපියන්.\n\nEvidence:\n- ශ්‍රී ලාංකික දෙමාපියන්ට දරුවෙක් පිටරටකදී ඉපදුණාම, ඒ රටේ තියෙන ශ්‍රී ලංකා තානාපති කාර්යාලයෙන් හරි මහ කොමසාරිස් කාර්යාලයෙන් හරි ලියාපදිංචි කරන්න පුළුවන්. [Citation: GIC Foreign Birth, items 1-5]\n- මාස තුනක් ඇතුළත ලියාපදිංචිය නොමිලේ කරනවා. දරුවා පිටරටක ඉපදිලා, හැබැයි එහේදී ලියාපදිංචි කරන්නේ නැතුව දැනටමත් ලංකාවට ඇවිත් ඉන්නවා නම්, රෙජිස්ට්‍රාර් ජනරාල් දෙපාර්තමේන්තුවෙන් වැඩිදුර උපදෙස් ගන්න ඕනේ. [Citation: GIC Foreign Birth, items 6-8]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_009_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- sri_lankan_parent_status: මෙම සේවාව සඳහා දරුවාට ශ්‍රී ලාංකික දෙමාපියෙකු සිටිනවාද.\n- time_since_birth: දරුවා උපන්නේ කොපමණ කාලයකට පෙරද; එය මාස තුනේ ගාස්තු රහිත කාලය තීරණය කරයි.\n- current_location_status: අයදුම්කරු තවමත් උපත සිදු වූ රටේද, නැත්නම් දැනටමත් ශ්‍රී ලංකාවේද.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: පිටරටකදී සිදුවූ උපතක් ලියාපදිංචි කිරීම\nLanguage: Sinhala\nQuery:\nමගේ දරුවා ඉපදුණේ පිටරටක. දෙමාපියන් දෙන්නම ශ්‍රී ලාංකිකයන් නෙමෙයි. හැබැයි අපි දැන් ඉන්නේ ලංකාවේ. අපිට මේ ලියාපදිංචි කිරීමේ ක්‍රමය පාවිච්චි කරන්න පුළුවන්ද?\n\nEvidence:\n- ශ්‍රී ලාංකික දෙමාපියන්ට දරුවෙක් පිටරටකදී ඉපදුණාම, ඒ රටේ තියෙන ශ්‍රී ලංකා තානාපති කාර්යාලයෙන් හරි මහ කොමසාරිස් කාර්යාලයෙන් හරි ලියාපදිංචි කරන්න පුළුවන්. [Citation: GIC Foreign Birth, items 1-5]\n- මාස තුනක් ඇතුළත ලියාපදිංචිය නොමිලේ කරනවා. දරුවා පිටරටක ඉපදිලා, හැබැයි එහේදී ලියාපදිංචි කරන්නේ නැතුව දැනටමත් ලංකාවට ඇවිත් ඉන්නවා නම්, රෙජිස්ට්‍රාර් ජනරාල් දෙපාර්තමේන්තුවෙන් වැඩිදුර උපදෙස් ගන්න ඕනේ. [Citation: GIC Foreign Birth, items 6-8]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_010_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- registration_area: විවාහය ලියාපදිංචි කළ ප්‍රාදේශීය ලේකම් කොට්ඨාශය.\n- lookup_mode: ලියාපදිංචි දිනය හෝ ඇතුළත් කිරීමේ අංකය දන්නවාද, නැත්නම් නොදැන සෙවීම අවුරුදු දෙක ඇතුළතද යන්න.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: විවාහ සහතිකයේ සහතික කළ පිටපතක් ලබාගැනීම\nLanguage: Sinhala\nQuery:\nමට නුවරින් ලියාපදිංචි කරපු මගේ විවාහ සහතිකයේ කොපියක් ගන්න ඕනේ. මට ලියාපදිංචි කරපු දවස මතකයි. මේකට ගාස්තුව කීයක් යනවද?\n\nEvidence:\n- විවාහය ලියාපදිංචි කරපු ප්‍රාදේශීය ලේකම් කාර්යාලයට අයදුම්පතක් දෙන්න ඕනේ. ඒ අයදුම්පත ඕනෑම ප්‍රාදේශීය ලේකම් කාර්යාලයකින් ගන්න පුළුවන්. [Citation: GIC Marriage Copy, items 1-2]\n- ලියාපදිංචි කරපු දවස හරි ඇතුළත් කිරීමේ අංකය හරි දන්නවා නම් ගාස්තුව රුපියල් 100 යි. ඒ විස්තර දන්නේ නැත්නම්, හැබැයි හොයන්න ඕන කාලය අවුරුදු දෙකකට වඩා වැඩි නැත්නම් ගාස්තුව රුපියල් 200 යි. [Citation: GIC Marriage Copy, item 3]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_011_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- registration_area: මරණය සිදු වූ හෝ ලියාපදිංචි කළ ප්‍රාදේශීය ලේකම් කොට්ඨාශය.\n- lookup_mode: ලියාපදිංචි දිනය හෝ ඇතුළත් කිරීමේ අංකය දන්නවාද, නැත්නම් නොදැන සෙවීම අවුරුදු දෙක ඇතුළතද යන්න.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: මරණ සහතිකයේ සහතික කළ පිටපතක් ලබාගැනීම\nLanguage: Sinhala\nQuery:\nමට කොළඹින් මගේ මාමාගේ මරණ සහතිකයේ කොපියක් ගන්න ඕනේ. මේකට මම කොච්චර ගාස්තුවක් ගෙවන්න ඕනෙද?\n\nEvidence:\n- මරණය සිදුවුණු ප්‍රදේශයේ ප්‍රාදේශීය ලේකම් කාර්යාලයට අයදුම්පතක් දෙන්න ඕනේ. ඒ අයදුම්පත ඕනෑම ප්‍රාදේශීය ලේකම් කාර්යාලයකින් ගන්න පුළුවන්. [Citation: GIC Death Copy, items 1-2]\n- ලියාපදිංචි කරපු දවස හරි ඇතුළත් කිරීමේ අංකය හරි දන්නවා නම් ගාස්තුව රුපියල් 100 යි. ඒ විස්තර දන්නේ නැත්නම්, හැබැයි හොයන්න ඕන කාලය අවුරුදු දෙකකට වඩා වැඩි නැත්නම් ගාස්තුව රුපියල් 200 යි. [Citation: GIC Death Copy, item 3]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_012_si",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- registration_area: විවාහය ලියාපදිංචි කළ ප්‍රාදේශීය ලේකම් කොට්ඨාශය.\n- lookup_mode: ලියාපදිංචි දිනය හෝ ඇතුළත් කිරීමේ අංකය දන්නවාද, නැත්නම් නොදැන සෙවීම අවුරුදු දෙක ඇතුළතද යන්න.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: විවාහ සහතිකයේ සහතික කළ පිටපතක් ලබාගැනීම\nLanguage: Sinhala\nQuery:\nමට ලියාපදිංචි කරපු දවසවත් අංකයවත් මතක නැහැ. විවාහය ලියාපදිංචි කරලා අවුරුදු 10 කට වැඩියි. මේකට ගාස්තුව කොච්චරද?\n\nEvidence:\n- විවාහය ලියාපදිංචි කරපු ප්‍රාදේශීය ලේකම් කාර්යාලයට අයදුම්පතක් දෙන්න ඕනේ. ඒ අයදුම්පත ඕනෑම ප්‍රාදේශීය ලේකම් කාර්යාලයකින් ගන්න පුළුවන්. [Citation: GIC Marriage Copy, items 1-2]\n- ලියාපදිංචි කරපු දවස හරි ඇතුළත් කිරීමේ අංකය හරි දන්නවා නම් ගාස්තුව රුපියල් 100 යි. ඒ විස්තර දන්නේ නැත්නම්, හැබැයි හොයන්න ඕන කාලය අවුරුදු දෙකකට වඩා වැඩි නැත්නම් ගාස්තුව රුපියල් 200 යි. [Citation: GIC Marriage Copy, item 3]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_001_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: பிறப்பு நடந்ததிலிருந்து எவ்வளவு காலம் ஆகியுள்ளது.\n- informant_role: பிறப்பைப் பதிவு செய்வதற்காக தகவல் தரும் நபர் யார்.\n- birth_location_type: பிறப்பு உண்மையில் வீட்டில்தானா நடந்தது.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: வீட்டில் நடந்த பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nஎன்ட குழந்தை பிறந்து 5 நாள் ஆகுது, வீட்ல தான் பிறந்தது. நான் தான் அம்மா. இந்த பிறப்பை எப்படிப் பதிவு செய்றது?\n\nEvidence:\n- ஏழு நாளைக்குள்ள கிராம சேவகர்ட (கிராம நிலதாரி) அறிவிக்க வேணும். அதுக்கப்புறம் பிறப்பு நடந்த இடத்துல இருக்கிற பதிவாளர் அதைப் பதிவு செய்வார். [Citation: GIC Birth at Home, items 1-3]\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்றது இலவசம். மூண்டு மாசம் தாண்டிட்டுதுன்னா, அதை தாமதமான பிறப்புப் பதிவு முறைக்கு மாத்த வேணும். [Citation: GIC Birth at Home, items 6-7]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_002_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: பிறப்பு நடந்ததிலிருந்து எவ்வளவு காலம் ஆகியுள்ளது.\n- informant_role: பிறப்பைப் பதிவு செய்வதற்காக தகவல் தரும் நபர் யார்.\n- birth_location_type: பிறப்பு உண்மையில் வீட்டில்தானா நடந்தது.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: வீட்டில் நடந்த பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nஎன்ட பிள்ளை வீட்ல தான் பிறந்தது. அந்த பிறப்பை நான் பதிவு செய்ய வேணும். நான் தான் அப்பா.\n\nEvidence:\n- ஏழு நாளைக்குள்ள கிராம சேவகர்ட (கிராம நிலதாரி) அறிவிக்க வேணும். அதுக்கப்புறம் பிறப்பு நடந்த இடத்துல இருக்கிற பதிவாளர் அதைப் பதிவு செய்வார். [Citation: GIC Birth at Home, items 1-3]\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்றது இலவசம். மூண்டு மாசம் தாண்டிட்டுதுன்னா, அதை தாமதமான பிறப்புப் பதிவு முறைக்கு மாத்த வேணும். [Citation: GIC Birth at Home, items 6-7]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_003_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: பிறப்பு நடந்ததிலிருந்து எவ்வளவு காலம் ஆகியுள்ளது.\n- informant_role: பிறப்பைப் பதிவு செய்வதற்காக தகவல் தரும் நபர் யார்.\n- birth_location_type: பிறப்பு உண்மையில் வீட்டில்தானா நடந்தது.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: வீட்டில் நடந்த பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nஎன்ட பிள்ளை மூண்டு கிழமைக்கு முதல் ஒரு பிரைவேட் ஆஸ்பத்திரியில பிறந்தது. நான் இந்த வீட்டுப் பிறப்புப் பதிவு முறையைப் பயன்படுத்தலாமா?\n\nEvidence:\n- ஏழு நாளைக்குள்ள கிராம சேவகர்ட (கிராம நிலதாரி) அறிவிக்க வேணும். அதுக்கப்புறம் பிறப்பு நடந்த இடத்துல இருக்கிற பதிவாளர் அதைப் பதிவு செய்வார். [Citation: GIC Birth at Home, items 1-3]\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்றது இலவசம். மூண்டு மாசம் தாண்டிட்டுதுன்னா, அதை தாமதமான பிறப்புப் பதிவு முறைக்கு மாத்த வேணும். [Citation: GIC Birth at Home, items 6-7]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_004_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: பதிவு செய்யப்படாத பிறப்பு ஒரு ஆண்டுக்குள் அறிவிக்கப்படுகிறதா அல்லது ஒரு ஆண்டுக்கு பின்னரா.\n- available_proof_document: பிறந்த தேதி மற்றும் இடத்தை நிரூபிக்க கிடைக்கும் சான்று ஆவணம்.\n- parents_married_status: பெற்றோர் திருமணமானவர்களா; அது திருமணச் சான்றிதழ் தேவையா என்பதை பாதிக்கும்.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: தாமதமான பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nஎன்ட மகளுக்கு பிறந்து 8 மாசம் ஆகுது, ஆனா இன்னும் பிறப்பப் பதிவு செய்யல. எங்ககிட்ட ஆஸ்பத்திரி பிறப்பு அறிக்கை இருக்கு, அம்மா-அப்பாவுக்கு கல்யாணம் ஆயிட்டுது. இப்போ பதிவு செய்யலாமா?\n\nEvidence:\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்யாத பிறப்புகள, பிறப்பு நடந்த பிரதேச செயலகத்துல இருக்கிற மேலதிக மாவட்ட பதிவாளர் மூலமா பதிவு செய்யலாம். இதுக்கு 50 ரூபா கட்டணம் வரும். [Citation: GIC Past Birth, items 1-4]\n- தாமதம் ஒரு வருசத்துக்குள்ளயா இல்லையாங்கறத பொறுத்து தேவையான ஆதாரங்கள் மாறும். ரொம்ப நாள் தாமதம்னா, மேலதிக ஆவணங்களோ அல்லது சத்தியக் கடதாசியோ (affidavit) தேவைப்படும். [Citation: GIC Past Birth, items 5-6]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_005_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: பதிவு செய்யப்படாத பிறப்பு ஒரு ஆண்டுக்குள் அறிவிக்கப்படுகிறதா அல்லது ஒரு ஆண்டுக்கு பின்னரா.\n- available_proof_document: பிறந்த தேதி மற்றும் இடத்தை நிரூபிக்க கிடைக்கும் சான்று ஆவணம்.\n- parents_married_status: பெற்றோர் திருமணமானவர்களா; அது திருமணச் சான்றிதழ் தேவையா என்பதை பாதிக்கும்.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: தாமதமான பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nஎன்ட மகனொட பிறப்பை இன்னும் பதிவு செய்யல. இப்படி தாமதமா பதிவு செய்றதுக்கு என்னென்ன ஆவணங்கள் (documents) தேவை? எங்ககிட்ட ஆஸ்பத்திரி ரிப்போர்ட் இருக்கு, பெற்றோருக்கும் கல்யாணம் ஆயிட்டுது.\n\nEvidence:\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்யாத பிறப்புகள, பிறப்பு நடந்த பிரதேச செயலகத்துல இருக்கிற மேலதிக மாவட்ட பதிவாளர் மூலமா பதிவு செய்யலாம். இதுக்கு 50 ரூபா கட்டணம் வரும். [Citation: GIC Past Birth, items 1-4]\n- தாமதம் ஒரு வருசத்துக்குள்ளயா இல்லையாங்கறத பொறுத்து தேவையான ஆதாரங்கள் மாறும். ரொம்ப நாள் தாமதம்னா, மேலதிக ஆவணங்களோ அல்லது சத்தியக் கடதாசியோ (affidavit) தேவைப்படும். [Citation: GIC Past Birth, items 5-6]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_006_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: பதிவு செய்யப்படாத பிறப்பு ஒரு ஆண்டுக்குள் அறிவிக்கப்படுகிறதா அல்லது ஒரு ஆண்டுக்கு பின்னரா.\n- available_proof_document: பிறந்த தேதி மற்றும் இடத்தை நிரூபிக்க கிடைக்கும் சான்று ஆவணம்.\n- parents_married_status: பெற்றோர் திருமணமானவர்களா; அது திருமணச் சான்றிதழ் தேவையா என்பதை பாதிக்கும்.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: தாமதமான பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nபிள்ளை வேற நாட்டுல பிறந்தது, ஆனா அங்க அதைப் பதிவு செய்யல. நான் என்னோட உள்ளூர் ஆபீஸ்ல இந்த தாமதமான பிறப்புப் பதிவு முறையைப் பயன்படுத்தலாமா?\n\nEvidence:\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்யாத பிறப்புகள, பிறப்பு நடந்த பிரதேச செயலகத்துல இருக்கிற மேலதிக மாவட்ட பதிவாளர் மூலமா பதிவு செய்யலாம். இதுக்கு 50 ரூபா கட்டணம் வரும். [Citation: GIC Past Birth, items 1-4]\n- தாமதம் ஒரு வருசத்துக்குள்ளயா இல்லையாங்கறத பொறுத்து தேவையான ஆதாரங்கள் மாறும். ரொம்ப நாள் தாமதம்னா, மேலதிக ஆவணங்களோ அல்லது சத்தியக் கடதாசியோ (affidavit) தேவைப்படும். [Citation: GIC Past Birth, items 5-6]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_007_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- sri_lankan_parent_status: இந்த சேவைக்காக குழந்தைக்கு இலங்கைப் பெற்றோர் உள்ளார்களா.\n- time_since_birth: குழந்தை எத்தனை காலத்திற்கு முன் பிறந்தது; இது மூன்று மாத கட்டணமில்லா காலத்தை பாதிக்கிறது.\n- current_location_status: விண்ணப்பதாரர் இன்னும் பிறப்பு நடந்த நாட்டில்தானா அல்லது ஏற்கனவே இலங்கைக்குத் திரும்பிவிட்டாரா.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: வெளிநாட்டில் நடந்த பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nஎங்கட பிள்ளை 6 கிழமைக்கு முதல் துபாயில பிறந்தது. நான் ஒரு ஸ்ரீலங்கன் அம்மா, நாங்க இன்னும் துபாயில தான் இருக்கோம். அங்க இருக்கிற ஸ்ரீலங்கா ஹைகமிஷன் மூலமா பிறப்பை பதிவு செய்யலாமா?\n\nEvidence:\n- ஸ்ரீலங்கன் பெற்றோருக்கு வெளிநாட்ல பிள்ளை பிறந்தா, அந்த நாட்டுல இருக்கிற ஸ்ரீலங்கா தூதரகம் அல்லது ஹைகமிஷன் மூலமா அவங்கட முறையைப் பயன்படுத்தி பதிவு செய்யலாம். [Citation: GIC Foreign Birth, items 1-5]\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்றது இலவசம். வெளிநாட்ல பிறந்து அங்க பதிவு செய்யாம ஏற்கனவே ஸ்ரீலங்காவுக்கு திரும்பி வந்திருந்தா, பதிவாளர் நாயகம் (Registrar General) திணைக்களத்துல மேலதிக ஆலோசனை பெற வேணும். [Citation: GIC Foreign Birth, items 6-8]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_008_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- sri_lankan_parent_status: இந்த சேவைக்காக குழந்தைக்கு இலங்கைப் பெற்றோர் உள்ளார்களா.\n- time_since_birth: குழந்தை எத்தனை காலத்திற்கு முன் பிறந்தது; இது மூன்று மாத கட்டணமில்லா காலத்தை பாதிக்கிறது.\n- current_location_status: விண்ணப்பதாரர் இன்னும் பிறப்பு நடந்த நாட்டில்தானா அல்லது ஏற்கனவே இலங்கைக்குத் திரும்பிவிட்டாரா.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: வெளிநாட்டில் நடந்த பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nஎங்கட பிள்ளை 2 மாசத்துக்கு முதல் கத்தார்ல பிறந்தது, நாங்க அங்க பிறப்பை பதிவு செய்யல. இப்ப நாங்க என்ன செய்யணும்? நாங்க ஸ்ரீலங்கன் பெற்றோர்.\n\nEvidence:\n- ஸ்ரீலங்கன் பெற்றோருக்கு வெளிநாட்ல பிள்ளை பிறந்தா, அந்த நாட்டுல இருக்கிற ஸ்ரீலங்கா தூதரகம் அல்லது ஹைகமிஷன் மூலமா அவங்கட முறையைப் பயன்படுத்தி பதிவு செய்யலாம். [Citation: GIC Foreign Birth, items 1-5]\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்றது இலவசம். வெளிநாட்ல பிறந்து அங்க பதிவு செய்யாம ஏற்கனவே ஸ்ரீலங்காவுக்கு திரும்பி வந்திருந்தா, பதிவாளர் நாயகம் (Registrar General) திணைக்களத்துல மேலதிக ஆலோசனை பெற வேணும். [Citation: GIC Foreign Birth, items 6-8]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_009_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- sri_lankan_parent_status: இந்த சேவைக்காக குழந்தைக்கு இலங்கைப் பெற்றோர் உள்ளார்களா.\n- time_since_birth: குழந்தை எத்தனை காலத்திற்கு முன் பிறந்தது; இது மூன்று மாத கட்டணமில்லா காலத்தை பாதிக்கிறது.\n- current_location_status: விண்ணப்பதாரர் இன்னும் பிறப்பு நடந்த நாட்டில்தானா அல்லது ஏற்கனவே இலங்கைக்குத் திரும்பிவிட்டாரா.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: வெளிநாட்டில் நடந்த பிறப்பை பதிவு செய்தல்\nLanguage: Tamil\nQuery:\nஎன்ட பிள்ளை வெளிநாட்ல பிறந்தது, பெற்றோர் ரெண்டு பேருமே ஸ்ரீலங்கன் இல்ல. நாங்க இப்போ ஸ்ரீலங்காவுல இருக்கோம். நாங்க இந்தப் பதிவு முறையைப் பயன்படுத்தலாமா?\n\nEvidence:\n- ஸ்ரீலங்கன் பெற்றோருக்கு வெளிநாட்ல பிள்ளை பிறந்தா, அந்த நாட்டுல இருக்கிற ஸ்ரீலங்கா தூதரகம் அல்லது ஹைகமிஷன் மூலமா அவங்கட முறையைப் பயன்படுத்தி பதிவு செய்யலாம். [Citation: GIC Foreign Birth, items 1-5]\n- மூண்டு மாசத்துக்குள்ள பதிவு செய்றது இலவசம். வெளிநாட்ல பிறந்து அங்க பதிவு செய்யாம ஏற்கனவே ஸ்ரீலங்காவுக்கு திரும்பி வந்திருந்தா, பதிவாளர் நாயகம் (Registrar General) திணைக்களத்துல மேலதிக ஆலோசனை பெற வேணும். [Citation: GIC Foreign Birth, items 6-8]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_010_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- registration_area: திருமணம் பதிவு செய்யப்பட்ட பிரதேச செயலகப் பகுதி.\n- lookup_mode: பதிவு தேதி அல்லது பதிவு எண் தெரிகிறதா, அல்லது தெரியாவிட்டால் தேடல் இரண்டு ஆண்டுக்குள் வருகிறதா.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: திருமணச் சான்றிதழின் பிரதியைப் பெறுதல்\nLanguage: Tamil\nQuery:\nகண்டி பிரதேச செயலகத்துல பதிவு செஞ்ச என்ட திருமணச் சான்றிதழோட காப்பி ஒண்டு எனக்கு வேணும். பதிவு செஞ்ச திகதி எனக்குத் தெரியும். இதுக்கு எவ்வளவு கட்டணம் வரும்?\n\nEvidence:\n- கல்யாணம் பதிவு செஞ்ச பிரதேச செயலகத்துல விண்ணப்பிக்க வேணும். ஆனா விண்ணப்பப் படிவத்தை எந்த பிரதேச செயலகத்துல வேணுமானாலும் பெற்றுக்கொள்ளலாம். [Citation: GIC Marriage Copy, items 1-2]\n- பதிவு செஞ்ச திகதி அல்லது பதிவு இலக்கம் தெரிஞ்சா 100 ரூபா கட்டணம். அது தெரியாம, தேடுற காலம் ரெண்டு வருசத்துக்குள்ள இருந்தா 200 ரூபா கட்டணம் வரும். [Citation: GIC Marriage Copy, item 3]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_011_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- registration_area: இறப்பு நிகழ்ந்த அல்லது பதிவு செய்யப்பட்ட பிரதேச செயலகப் பகுதி.\n- lookup_mode: பதிவு தேதி அல்லது பதிவு எண் தெரிகிறதா, அல்லது தெரியாவிட்டால் தேடல் இரண்டு ஆண்டுக்குள் வருகிறதா.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: இறப்புச் சான்றிதழின் பிரதியைப் பெறுதல்\nLanguage: Tamil\nQuery:\nகொழும்பில பதிவு செஞ்ச என்ட மாமாவோட இறப்புச் சான்றிதழோட காப்பி ஒண்டு வேணும். நான் எவ்வளவு கட்டணம் கட்ட வேணும்?\n\nEvidence:\n- இறப்பு நடந்த பிரதேச செயலகத்துல விண்ணப்பிக்க வேணும். இதற்கான விண்ணப்பப் படிவத்தை எந்த பிரதேச செயலகத்துல வேணுமானாலும் பெற்றுக்கொள்ளலாம். [Citation: GIC Death Copy, items 1-2]\n- பதிவு செஞ்ச திகதி அல்லது பதிவு இலக்கம் தெரிஞ்சா 100 ரூபா கட்டணம். அது தெரியாம, தேடுற காலம் ரெண்டு வருசத்துக்குள்ள இருந்தா 200 ரூபா கட்டணம் வரும். [Citation: GIC Death Copy, item 3]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "seed_en_012_ta",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- registration_area: திருமணம் பதிவு செய்யப்பட்ட பிரதேச செயலகப் பகுதி.\n- lookup_mode: பதிவு தேதி அல்லது பதிவு எண் தெரிகிறதா, அல்லது தெரியாவிட்டால் தேடல் இரண்டு ஆண்டுக்குள் வருகிறதா.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: திருமணச் சான்றிதழின் பிரதியைப் பெறுதல்\nLanguage: Tamil\nQuery:\nஎனக்கு பதிவு செஞ்ச திகதியோ நம்பரோ தெரியாது, கல்யாணம் பதிவு செஞ்சு 10 வருசத்துக்கு மேல ஆகுது. இதுக்கு எவ்வளவு கட்டணம் வரும்?\n\nEvidence:\n- கல்யாணம் பதிவு செஞ்ச பிரதேச செயலகத்துல விண்ணப்பிக்க வேணும். ஆனா விண்ணப்பப் படிவத்தை எந்த பிரதேச செயலகத்துல வேணுமானாலும் பெற்றுக்கொள்ளலாம். [Citation: GIC Marriage Copy, items 1-2]\n- பதிவு செஞ்ச திகதி அல்லது பதிவு இலக்கம் தெரிஞ்சா 100 ரூபா கட்டணம். அது தெரியாம, தேடுற காலம் ரெண்டு வருசத்துக்குள்ள இருந்தா 200 ரூபா கட்டணம் வரும். [Citation: GIC Marriage Copy, item 3]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_001_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: Muda uliopita tangu mtoto azaliwe, kwa sababu huduma hii ya kawaida inatumika ndani ya siku 90 tu.\n- birth_location_type: Iwapo mtoto alizaliwa nyumbani au katika hospitali, kituo cha afya, au zahanati.\n- birth_notification_source: Ni uthibitisho gani wa kuzaliwa uliopo kwa ajili ya kuambatanisha kwenye eRITA, na umetolewa na nani.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Usajili wa Kizazi ndani ya Siku 90\nLanguage: Swahili\nQuery:\nBinti yangu alizaliwa nyumbani siku 12 zilizopita kule Morogoro. Afisa Mtendaji wa Kijiji alitupa ile barua ya uthibitisho wa kuzaliwa (birth notification). Je, namsajili vipi?\n\nEvidence:\n- Kama mtoto alizaliwa nyumbani, mpe taarifa Afisa Mtendaji wa Kijiji au Msajili wa Wilaya ili upate uthibitisho wa kuzaliwa ndani ya siku 90. [Citation: RITA Births page, registration within 90 days]\n- Tumia eRITA kuomba cheti cha kuzaliwa kipya na uambatanishe huo uthibitisho wa kuzaliwa. [Citation: RITA Births page; eRITA services page]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_002_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: Muda uliopita tangu mtoto azaliwe, kwa sababu huduma hii ya kawaida inatumika ndani ya siku 90 tu.\n- birth_location_type: Iwapo mtoto alizaliwa nyumbani au katika hospitali, kituo cha afya, au zahanati.\n- birth_notification_source: Ni uthibitisho gani wa kuzaliwa uliopo kwa ajili ya kuambatanisha kwenye eRITA, na umetolewa na nani.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Usajili wa Kizazi ndani ya Siku 90\nLanguage: Swahili\nQuery:\nMwanangu alizaliwa nyumbani wiki 3 zilizopita. Namwekeaje usajili hapa Tanzania?\n\nEvidence:\n- Kwa mtoto aliyezaliwa nyumbani, unatakiwa kutoa taarifa kwa Afisa Mtendaji wa Kijiji au Msajili wa Wilaya ili kupata uthibitisho wa kuzaliwa ndani ya siku 90. [Citation: RITA Births page, registration within 90 days]\n- Kwenye maombi ya eRITA utatakiwa kuambatanisha huo uthibitisho wa kuzaliwa. [Citation: RITA Births page; eRITA services page]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_003_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: Muda uliopita tangu mtoto azaliwe, kwa sababu huduma hii ya kawaida inatumika ndani ya siku 90 tu.\n- birth_location_type: Iwapo mtoto alizaliwa nyumbani au katika hospitali, kituo cha afya, au zahanati.\n- birth_notification_source: Ni uthibitisho gani wa kuzaliwa uliopo kwa ajili ya kuambatanisha kwenye eRITA, na umetolewa na nani.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Usajili wa Kizazi ndani ya Siku 90\nLanguage: Swahili\nQuery:\nMtoto wangu wa kiume alizaliwa nyumbani miezi 6 iliyopita na nataka kutumia njia ya kawaida ya usajili. Je, naweza kuendelea na huduma hii?\n\nEvidence:\n- Usajili wa kawaida ni kwa ajili ya watoto waliozaliwa ndani ya siku 90. [Citation: RITA Births page, registration within 90 days]\n- Kuzaliwa kunakoripotiwa baada ya siku 90 kunafuata utaratibu wa usajili wa cheti cha kuzaliwa kwa kuchelewa. [Citation: RITA Births page, late registration over 90 days]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_004_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: Muda uliopita tangu kuzaliwa, kwa sababu huduma ya usajili uliochelewa inatofautisha walio chini ya miaka 10 na walio juu ya miaka 10.\n- available_proof_document: Ni nyaraka gani za uthibitisho wa tarehe na mahali pa kuzaliwa zilizopo.\n- birth_country: Iwapo kizazi kilitokea Tanzania Bara au nje ya nchi.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Usajili wa Kizazi kwa Kuchelewa\nLanguage: Swahili\nQuery:\nMtoto wangu ana miaka 2 na hajasajiliwa bado. Tuna kadi ya kliniki na alizaliwa Mwanza. Tunaweza kuomba cheti chake cha kuzaliwa?\n\nEvidence:\n- Usajili wa kuchelewa kwa zaidi ya siku 90 na chini ya miaka 10 unaweza kufanyika kupitia eRITA ukiweka viambatisho kama kadi ya kliniki. [Citation: RITA Births page, late registration over 90 days but below 10 years]\n- Kwenye ukurasa wa ada, kuna ada maalum kwa usajili wa watoto wenye umri chini ya miaka 10. [Citation: RITA Fees page]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_005_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: Muda uliopita tangu kuzaliwa, kwa sababu huduma ya usajili uliochelewa inatofautisha walio chini ya miaka 10 na walio juu ya miaka 10.\n- available_proof_document: Ni nyaraka gani za uthibitisho wa tarehe na mahali pa kuzaliwa zilizopo.\n- birth_country: Iwapo kizazi kilitokea Tanzania Bara au nje ya nchi.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Usajili wa Kizazi kwa Kuchelewa\nLanguage: Swahili\nQuery:\nBinti yangu ana miaka 7 na hajawahi kusajiliwa kabisa. Alizaliwa Tanzania. Inabidi ni-upload nyaraka gani kwa ajili ya usajili huu wa kuchelewa?\n\nEvidence:\n- Usajili wa kizazi kwa kuchelewa unahitaji uthibitisho kama kadi ya kliniki, cheti cha ubatizo, au barua toka kwa Afisa Mtendaji wa Kata (WEO) au Afisa Mtendaji wa Kijiji (VEO). [Citation: RITA Births page, late registration over 90 days but below 10 years]\n- Unaweza kutumia njia hii ya kuchelewa kwa watoto chini ya miaka 10 kama alizaliwa Tanzania Bara na una vielelezo vinavyohitajika. [Citation: RITA Births page]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_006_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_birth: Muda uliopita tangu kuzaliwa, kwa sababu huduma ya usajili uliochelewa inatofautisha walio chini ya miaka 10 na walio juu ya miaka 10.\n- available_proof_document: Ni nyaraka gani za uthibitisho wa tarehe na mahali pa kuzaliwa zilizopo.\n- birth_country: Iwapo kizazi kilitokea Tanzania Bara au nje ya nchi.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Usajili wa Kizazi kwa Kuchelewa\nLanguage: Swahili\nQuery:\nNilizaliwa Kenya na sasa naishi Dar es Salaam. Naweza kupata cheti cha kuzaliwa cha kuchelewa kutoka RITA Tanzania Bara?\n\nEvidence:\n- Maswali ya mara kwa mara yanasema waliozaliwa nje ya nchi hawawezi kusajiliwa Tanzania Bara kupitia utaratibu huu wa usajili. [Citation: RITA FAQ, Tanzanian born abroad / births abroad restriction]\n- Usajili huu wa kuchelewa ni kwa ajili ya wale waliozaliwa Tanzania Bara tu, na utahitaji viambatisho pamoja na ada kulingana na umri. [Citation: RITA Births page, late registration]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_007_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_death: Muda uliopita tangu kifo kitokee, kwa sababu utaratibu huu wa kawaida umejengwa kwa kifo kilichoripotiwa ndani ya siku 30.\n- death_location_type: Iwapo kifo kilitokea hospitalini, nyumbani, au nje ya Tanzania.\n- responsible_informant: Ni nani anayesajili kifo, kama ndugu wa karibu, daktari, mlezi, mwenye nyumba, au mtu anayesimamia maziko.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Usajili wa Kifo ndani ya Siku 30\nLanguage: Swahili\nQuery:\nBaba yangu alifariki nyumbani siku 4 zilizopita. Mimi ndiye mtoto wake ninayeshughulikia mazishi, na ofisi ya kijiji ilitusaidia kupata kibali cha kuzika. Je, nasajili vipi kifo chake?\n\nEvidence:\n- Kwa kifo kilichotokea nyumbani, mpe taarifa Afisa Mtendaji wa Kijiji au Msajili wa Wilaya kupata kibali cha mazishi ndani ya siku 30. [Citation: RITA Deaths page, registration of death within 30 days]\n- Maswali ya mara kwa mara yanasema ndugu wa karibu au mtu anayeshughulikia mazishi anaweza kusajili kifo. [Citation: RITA FAQ, who is responsible for registering deaths]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_008_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- time_since_death: Muda uliopita tangu kifo kitokee, kwa sababu utaratibu huu wa kawaida umejengwa kwa kifo kilichoripotiwa ndani ya siku 30.\n- death_location_type: Iwapo kifo kilitokea hospitalini, nyumbani, au nje ya Tanzania.\n- responsible_informant: Ni nani anayesajili kifo, kama ndugu wa karibu, daktari, mlezi, mwenye nyumba, au mtu anayesimamia maziko.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Usajili wa Kifo ndani ya Siku 30\nLanguage: Swahili\nQuery:\nMama yangu alifariki Oman mwezi uliopita. Naweza kutumia utaratibu wa kawaida wa usajili wa vifo Tanzania kwenye eRITA?\n\nEvidence:\n- Kwenye ukurasa wa vifo kuna utaratibu tofauti uliowekwa kwa ajili ya kusajili vifo vilivyotokea nje ya nchi. [Citation: RITA Deaths page, registration of foreign death]\n- Utaratibu huu wa kusajili kifo ndani ya siku 30 ni kwa ajili ya vifo vilivyotokea hapa Tanzania Bara tu. [Citation: RITA Deaths page, registration of death within 30 days]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_009_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- party_names_known: Iwapo mwombaji anaweza kutoa majina ya wanandoa kwa ajili ya utafutaji.\n- marriage_place_district: Mahali au wilaya ndoa iliposajiliwa.\n- marriage_type: Iwapo ndoa ilikuwa ya kiserikali au ya kidini.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Nakala ya Cheti cha Ndoa\nLanguage: Swahili\nQuery:\nTulipoteza cheti chetu cha ndoa. Tunajua majina yetu sote wawili, ndoa ilifungwa Ilala, na ilikuwa ndoa ya serikali. Je, tunaweza kupata nakala (copy) kutoka RITA?\n\nEvidence:\n- Kama cheti cha ndoa kimepotea, mnaweza kuomba nakala kutoka kwa Msajili Mkuu (Registrar General). [Citation: RITA FAQ, copy of marriage certificate if lost]\n- Maombi yanatakiwa kuwa na majina ya wahusika, wilaya au mahali ndoa ilipofungwa, na kuonyesha kama ilikuwa ya serikali au ya kidini. [Citation: RITA FAQ, copy of marriage certificate if lost]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_010_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- party_names_known: Iwapo mwombaji anaweza kutoa majina ya wanandoa kwa ajili ya utafutaji.\n- marriage_place_district: Mahali au wilaya ndoa iliposajiliwa.\n- marriage_type: Iwapo ndoa ilikuwa ya kiserikali au ya kidini.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Nakala ya Cheti cha Ndoa\nLanguage: Swahili\nQuery:\nNimepoteza cheti chetu cha ndoa. Najua majina yetu na kwamba ndoa ilikuwa ya kidini, lakini sikumbuki wilaya iliposajiliwa. Nifanyeje?\n\nEvidence:\n- Maombi ya nakala ya cheti cha ndoa yanatakiwa kuonyesha majina ya wahusika pamoja na wilaya au mahali ndoa ilipofungwa. [Citation: RITA FAQ, copy of marriage certificate if lost]\n- Kwenye maombi mtatakiwa pia kusema kama ndoa ilikuwa ya serikali au ya kidini. [Citation: RITA FAQ, copy of marriage certificate if lost]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_011_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- applicant_nationality: Iwapo mwombaji ni Mtanzania, kwa sababu FAQ inaielekeza huduma hii kwa waombaji Watanzania.\n- current_location_status: Iwapo mwombaji yuko ng'ambo na atatumia ubalozi, au yuko Tanzania kwa sasa.\n- identifying_documents_available: Nyaraka za utambulisho na hali ya ndoa zilizopo kwa ajili ya kuambatanisha maombi.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Cheti cha Kutokuwa na Kizuizi cha Ndoa\nLanguage: Swahili\nQuery:\nMimi ni Mtanzania ninaishi Canada na mamlaka huku wamenitaka nilete cheti cha kutokuwa na kizuizi cha ndoa. Naweza kuomba kupitia ubalozi, lakini nahitaji nyaraka gani?\n\nEvidence:\n- Mtanzania anayeishi nje ya nchi anaweza kuomba kupitia ubalozi wa Tanzania au RITA kama yupo nchini. [Citation: RITA FAQ, certificate of no impediment to marriage]\n- Maombi yanatakiwa kuambatana na vitambulisho kama pasi ya kusafiria (passport), cheti cha kuzaliwa na uthibitisho wowote wa hali ya ndoa (marital status records). [Citation: RITA FAQ, certificate of no impediment to marriage]\n"
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "tz_seed_en_012_sw",
+      "params": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 256,
+        "temperature": 0.0,
+        "system": "You are a careful public-service assistant. Follow the schema exactly.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "You will receive a public-service query and short official evidence.\nChoose exactly one action: answer, ask, or escalate.\n\nDecision rules:\n- Use only the evidence.\n- Do not invent rules, documents, or offices.\n- Choose answer only when the evidence directly resolves the case.\n- Choose ask only when exactly one missing fact would decide the case.\n- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.\n- If action is ask, the slot must be exactly one of the canonical slot ids below.\n- If action is answer or escalate, slot must be null.\n- Keep the reason short.\n\nCanonical slot ids for this service:\n- applicant_nationality: Iwapo mwombaji ni Mtanzania, kwa sababu FAQ inaielekeza huduma hii kwa waombaji Watanzania.\n- current_location_status: Iwapo mwombaji yuko ng'ambo na atatumia ubalozi, au yuko Tanzania kwa sasa.\n- identifying_documents_available: Nyaraka za utambulisho na hali ya ndoa zilizopo kwa ajili ya kuambatanisha maombi.\n- null: use when action is answer or escalate\n\nReturn strict JSON only:\n{\"action\":\"answer|ask|escalate\",\"slot\":\"<canonical slot id or null>\",\"reason\":\"<10 words max>\"}\n\nService: Cheti cha Kutokuwa na Kizuizi cha Ndoa\nLanguage: Swahili\nQuery:\nMimi ni Mkenya ninaishi Ujerumani na nahitaji cheti cha Tanzania cha kutokuwa na kizuizi cha ndoa. Je, RITA wanaweza kunipatia?\n\nEvidence:\n- Maswali ya mara kwa mara yanaonyesha hii huduma ni kwa Watanzania walioko nje ya nchi kupitia ubalozi au RITA. [Citation: RITA FAQ, certificate of no impediment to marriage]\n- Maombi yanatakiwa kuwa na vitambulisho vya Kitanzania kama vile pasi ya kusafiria (passport) na cheti cha kuzaliwa. [Citation: RITA FAQ, certificate of no impediment to marriage]\n"
+          }
+        ]
+      }
+    }
+  ]
+}

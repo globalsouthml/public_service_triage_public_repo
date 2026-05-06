@@ -1,0 +1,31 @@
+\section{Benchmark}
+
+We build the benchmark from structured service cards rather than isolated questions. Each card represents one service in one language and stores routine rules, required slots, escalation triggers, and short evidence snippets grounded in official materials. We then author benchmark items on top of these cards. Each item keeps the user query, service id, gold action, and a fixed evidence bundle of at most two short snippets. We select these snippets to cover the deciding routine conditions and, when needed, the explicit official boundary that triggers escalation, so the triage decision stays local and document-grounded.
+
+Our frozen scale-up benchmark has 90 reviewed items: 30 Sinhala, 30 Tamil, and 30 Swahili. It covers 15 language-specific service cards, five per language. The benchmark is exactly balanced across \answer{}, \ask{}, and \escalate{} with 30 items each, and 30 items are marked as translation traps where local wording can change the correct action.
+
+The Sri Lanka branch covers home birth registration, past birth registration, foreign birth registration, marriage certificate copies, and death certificate copies in Sinhala and Tamil. The Tanzania branch covers birth registration within 90 days, late birth registration, death registration, marriage-record copies, and certificate of no impediment to marriage in Swahili.
+
+All cards are paraphrased from official public materials: Government Information Center procedures for Sri Lanka and RITA materials for Tanzania. We first authored English reference items from these source-grounded cards, then localized them through language-specific review sheets. Reviewers checked query naturalness, evidence faithfulness, preservation of administrative terms, the gold action, and the missing-slot label for \ask{} items. For \escalate{} items, we required an explicit unsupported condition, jurisdictional mismatch, or routine-boundary trigger already stated in the service card. Translation-trap items were designed around local terms such as \emph{Grama Niladari}, \emph{Divisional Secretariat}, \emph{Village Executive Officer}, and \emph{certificate of no impediment to marriage}. The appendix gives a short provenance map and artifact summary. The result is a reviewed scale-up benchmark that preserves action balance while expanding beyond the earlier 12-item pilot.
+
+\ask{} items use one canonical missing slot by construction. In the final 90-item set, this yields 13 slot ids, with the most common being \texttt{time\_since\_birth} (8 items), \texttt{registration\_area} (4), \texttt{lookup\_mode} (4), and \texttt{available\_proof\_document} (3). If an item admitted multiple equally reasonable follow-up questions, we did not keep it as an \ask{} case; we rewrote it until one deciding slot remained, or moved it out of the final \ask{} pool.
+
+\begin{table}[t]
+\caption{Scale-up benchmark summary.}
+\label{tab:benchmark}
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Property & Value \\
+\midrule
+Languages & 3 \\
+Jurisdictions & 2 \\
+Service cards & 15 \\
+Items & 90 \\
+Gold \answer{} / \ask{} / \escalate{} & 30 / 30 / 30 \\
+Translation-trap items & 30 \\
+Human-eval rows & 45 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,14 @@
+{
+  "benchmark": "data/pilot/pilot_items.scaleup_multilingual_v1.jsonl",
+  "service_cards": "data/service_cards/service_cards.scaleup_multilingual_v1.jsonl",
+  "n_runs": 5,
+  "n_human_eval_rows": 45,
+  "n_reviewed_human_eval_rows": 45,
+  "models": [
+    "rule_on_evidence",
+    "Qwen/Qwen2.5-3B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-4-6"
+  ]
+}

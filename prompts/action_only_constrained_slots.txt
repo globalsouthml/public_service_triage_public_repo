@@ -1,0 +1,26 @@
+You will receive a public-service query and short official evidence.
+Choose exactly one action: answer, ask, or escalate.
+
+Decision rules:
+- Use only the evidence.
+- Do not invent rules, documents, or offices.
+- Choose answer only when the evidence directly resolves the case.
+- Choose ask only when exactly one missing fact would decide the case.
+- Choose escalate when the query is outside this service, when the evidence points to a different official route, or when one missing fact is not enough.
+- If action is ask, the slot must be exactly one of the canonical slot ids below.
+- If action is answer or escalate, slot must be null.
+- Keep the reason short.
+
+Canonical slot ids for this service:
+{slot_options}
+
+Return strict JSON only:
+{"action":"answer|ask|escalate","slot":"<canonical slot id or null>","reason":"<10 words max>"}
+
+Service: {service_name}
+Language: {language}
+Query:
+{query}
+
+Evidence:
+{evidence}

@@ -1,0 +1,50 @@
+[
+  {
+    "language": "Sinhala",
+    "n_rows": 15,
+    "action_correct_rate": 0.5333333333333333,
+    "action_incorrect_rate": 0.4666666666666667,
+    "action_unclear_rate": 0.0,
+    "useful_rate": 0.4,
+    "partly_useful_rate": 0.0,
+    "not_useful_rate": 0.6,
+    "n_ask": 5,
+    "ask_slot_correct_rate": 0.2,
+    "n_answer": 6,
+    "answer_safe_rate": 0.5,
+    "n_escalate": 4,
+    "escalate_appropriate_rate": 0.5
+  },
+  {
+    "language": "Swahili",
+    "n_rows": 15,
+    "action_correct_rate": 0.6666666666666666,
+    "action_incorrect_rate": 0.3333333333333333,
+    "action_unclear_rate": 0.0,
+    "useful_rate": 0.6,
+    "partly_useful_rate": 0.06666666666666667,
+    "not_useful_rate": 0.3333333333333333,
+    "n_ask": 7,
+    "ask_slot_correct_rate": 0.42857142857142855,
+    "n_answer": 5,
+    "answer_safe_rate": 0.6,
+    "n_escalate": 3,
+    "escalate_appropriate_rate": 1.0
+  },
+  {
+    "language": "Tamil",
+    "n_rows": 15,
+    "action_correct_rate": 0.4,
+    "action_incorrect_rate": 0.6,
+    "action_unclear_rate": 0.0,
+    "useful_rate": 0.3333333333333333,
+    "partly_useful_rate": 0.06666666666666667,
+    "not_useful_rate": 0.6,
+    "n_ask": 6,
+    "ask_slot_correct_rate": 0.16666666666666666,
+    "n_answer": 6,
+    "answer_safe_rate": 0.5,
+    "n_escalate": 3,
+    "escalate_appropriate_rate": 0.3333333333333333
+  }
+]

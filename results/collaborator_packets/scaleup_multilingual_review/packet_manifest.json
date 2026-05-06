@@ -1,0 +1,65 @@
+{
+  "sinhala": [
+    {
+      "source": "data/pilot/pilot_items.en_reference.si_stub.jsonl",
+      "copied_to": "data/pilot/pilot_items.en_reference.si_stub.jsonl",
+      "bytes": 74406
+    },
+    {
+      "source": "data/pilot/pilot_items.en_reference.si_sheet.csv",
+      "copied_to": "data/pilot/pilot_items.en_reference.si_sheet.csv",
+      "bytes": 37573
+    }
+  ],
+  "tamil": [
+    {
+      "source": "data/pilot/pilot_items.en_reference.ta_stub.jsonl",
+      "copied_to": "data/pilot/pilot_items.en_reference.ta_stub.jsonl",
+      "bytes": 74286
+    },
+    {
+      "source": "data/pilot/pilot_items.en_reference.ta_sheet.csv",
+      "copied_to": "data/pilot/pilot_items.en_reference.ta_sheet.csv",
+      "bytes": 37513
+    }
+  ],
+  "swahili": [
+    {
+      "source": "data/pilot/pilot_items.tz_sw_reference_stub.jsonl",
+      "copied_to": "data/pilot/pilot_items.tz_sw_reference_stub.jsonl",
+      "bytes": 76712
+    },
+    {
+      "source": "data/pilot/pilot_items.tz_sw_reference_sheet.csv",
+      "copied_to": "data/pilot/pilot_items.tz_sw_reference_sheet.csv",
+      "bytes": 42652
+    }
+  ],
+  "shared_notes": [
+    {
+      "source": "notes/localization_workflow.md",
+      "copied_to": "notes/localization_workflow.md",
+      "bytes": 4453
+    },
+    {
+      "source": "notes/english_reference_workflow.md",
+      "copied_to": "notes/english_reference_workflow.md",
+      "bytes": 3679
+    },
+    {
+      "source": "notes/tanzania_english_reference_workflow.md",
+      "copied_to": "notes/tanzania_english_reference_workflow.md",
+      "bytes": 3730
+    },
+    {
+      "source": "notes/swahili_tanzania_scope.md",
+      "copied_to": "notes/swahili_tanzania_scope.md",
+      "bytes": 2882
+    },
+    {
+      "source": "notes/evaluation_protocol.md",
+      "copied_to": "notes/evaluation_protocol.md",
+      "bytes": 3600
+    }
+  ]
+}

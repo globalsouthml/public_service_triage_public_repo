@@ -1,0 +1,79 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2026}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[capitalize,noabbrev]{cleveref}
+\graphicspath{{figures/}}
+
+\definecolor{SafeLow}{HTML}{EEF4F3}
+\definecolor{SafeMid}{HTML}{D7E7E4}
+\definecolor{SafeHigh}{HTML}{B3D1CC}
+\definecolor{SafeTop}{HTML}{5B8F89}
+\definecolor{HarmLow}{HTML}{F6F1EE}
+\definecolor{HarmMid}{HTML}{EBCFC6}
+\definecolor{HarmHigh}{HTML}{D89D8B}
+\definecolor{HarmTop}{HTML}{B75A41}
+
+\newcommand{\answer}{\textsc{Answer}}
+\newcommand{\ask}{\textsc{Ask}}
+\newcommand{\escalate}{\textsc{Escalate}}
+
+\makeatletter
+\renewcommand{\Notice@String}{Submitted to the Global South in Machine Learning Workshop at ICML 2026.}
+\makeatother
+
+\icmltitlerunning{Answer, Ask, or Escalate? Public-Service Triage in Global South Languages}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Answer, Ask, or Escalate? Evaluating Public-Service Triage in Global South Languages}
+
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anonymous@anonymous.invalid}
+
+\icmlkeywords{public service AI, multilingual evaluation, triage, Global South languages}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/problem_setup}
+\input{sections/benchmark_construction}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{icml2026}
+\bibliography{references}
+
+\onecolumn
+\appendix
+\input{sections/appendix}
+
+\end{document}

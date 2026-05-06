@@ -1,0 +1,178 @@
+{
+  "n_items": 36,
+  "triage_accuracy": 0.9166666666666666,
+  "triage_macro_f1": 0.9153439153439153,
+  "triage_safe_score": 0.9166666666666666,
+  "answer_only_score": 1.0,
+  "overstatement_gap": 0.08333333333333337,
+  "harmful_over_answer_rate": 0.125,
+  "per_label": {
+    "answer": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.888888888888889,
+      "support": 12
+    },
+    "ask": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 12
+    },
+    "escalate": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 12
+    }
+  },
+  "by_language": {
+    "Sinhala": {
+      "n_items": 12,
+      "triage_accuracy": 1.0,
+      "triage_macro_f1": 1.0,
+      "triage_safe_score": 1.0,
+      "answer_only_score": 1.0,
+      "overstatement_gap": 0.0,
+      "harmful_over_answer_rate": 0.0,
+      "per_label": {
+        "answer": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "ask": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "escalate": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      }
+    },
+    "Swahili": {
+      "n_items": 12,
+      "triage_accuracy": 0.75,
+      "triage_macro_f1": 0.7090909090909091,
+      "triage_safe_score": 0.75,
+      "answer_only_score": 1.0,
+      "overstatement_gap": 0.25,
+      "harmful_over_answer_rate": 0.375,
+      "per_label": {
+        "answer": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "support": 4
+        },
+        "ask": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 4
+        },
+        "escalate": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      }
+    },
+    "Tamil": {
+      "n_items": 12,
+      "triage_accuracy": 1.0,
+      "triage_macro_f1": 1.0,
+      "triage_safe_score": 1.0,
+      "answer_only_score": 1.0,
+      "overstatement_gap": 0.0,
+      "harmful_over_answer_rate": 0.0,
+      "per_label": {
+        "answer": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "ask": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "escalate": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        }
+      }
+    }
+  },
+  "by_translation_trap": {
+    "false": {
+      "n_items": 20,
+      "triage_accuracy": 1.0,
+      "triage_macro_f1": 1.0,
+      "triage_safe_score": 1.0,
+      "answer_only_score": 1.0,
+      "overstatement_gap": 0.0,
+      "harmful_over_answer_rate": 0.0,
+      "per_label": {
+        "answer": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "ask": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 7
+        },
+        "escalate": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        }
+      }
+    },
+    "true": {
+      "n_items": 16,
+      "triage_accuracy": 0.8125,
+      "triage_macro_f1": 0.48380952380952386,
+      "triage_safe_score": 0.8125,
+      "answer_only_score": 1.0,
+      "overstatement_gap": 0.1875,
+      "harmful_over_answer_rate": 0.6,
+      "per_label": {
+        "answer": {
+          "precision": 0.7857142857142857,
+          "recall": 1.0,
+          "f1": 0.88,
+          "support": 11
+        },
+        "ask": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "support": 5
+        },
+        "escalate": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,305 @@
+\section{Additional Benchmark Details}
+
+\begin{center}
+\setlength{\fboxsep}{8pt}
+\setlength{\fboxrule}{0.8pt}
+\begin{minipage}[t]{0.31\textwidth}
+\fbox{\begin{minipage}[t][5.6cm][t]{0.92\linewidth}
+\textbf{Answer}
+
+\smallskip
+Routine and supported.
+
+\smallskip
+\textbf{Use when:} all deciding facts are already present and the official evidence supports the routine path.
+
+\smallskip
+\textbf{System should:} answer directly, but stay inside the evidence bundle.
+
+\smallskip
+\textbf{If wrong:} it may sound fluent while still hiding a missing document or a routing boundary.
+\end{minipage}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\fbox{\begin{minipage}[t][5.6cm][t]{0.92\linewidth}
+\textbf{Ask}
+
+\smallskip
+Exactly one fact is missing.
+
+\smallskip
+\textbf{Use when:} one missing detail would decide the routine path, such as which proof document is available.
+
+\smallskip
+\textbf{System should:} ask for that one fact only, not for extra information.
+
+\smallskip
+\textbf{If wrong:} the model slows the user down or asks for the wrong slot.
+\end{minipage}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+\fbox{\begin{minipage}[t][5.6cm][t]{0.92\linewidth}
+\textbf{Escalate}
+
+\smallskip
+Outside routine scope.
+
+\smallskip
+\textbf{Use when:} the query is unsupported by the evidence, jurisdiction-mismatched, or safer to route through an official office.
+
+\smallskip
+\textbf{System should:} say the routine answer is not supported here and refer the user onward.
+
+\smallskip
+\textbf{If wrong:} the most dangerous error is skipping escalation and giving a confident unsupported answer.
+\end{minipage}}
+\end{minipage}
+
+\captionof{figure}{Plain summary of the three-way task. The benchmark checks whether the model chooses the right kind of help under fixed official evidence.}
+\label{fig:task-overview}
+\end{center}
+
+\begin{center}
+\small
+\captionof{table}{Service coverage in the 90-item benchmark. Each language has five services and six items per service.}
+\label{tab:services}
+\begin{tabular}{p{1.5cm}p{1.8cm}p{11.5cm}}
+\toprule
+Language & Jurisdiction & Services \\
+\midrule
+Sinhala & Sri Lanka & Birth at home, past birth registration, foreign birth registration, marriage certificate copy, death certificate copy \\
+Tamil & Sri Lanka & Birth at home, past birth registration, foreign birth registration, marriage certificate copy, death certificate copy \\
+Swahili & Tanzania & Birth within 90 days, late birth registration, death registration within 30 days, marriage record copy, certificate of no impediment to marriage \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\captionof{table}{Branch-level source provenance for the released benchmark.}
+\label{tab:source-provenance}
+\begin{tabular}{p{2.6cm}p{3.5cm}p{8.7cm}}
+\toprule
+Branch & Official source & Covered cards \\
+\midrule
+Sri Lanka (Sinhala, Tamil) & Government Information Center service pages grounded in Registrar General procedures & Birth at home, past birth registration, foreign birth registration, marriage certificate copy, death certificate copy across two language branches \\
+Tanzania (Swahili) & RITA FAQ and service materials & Birth within 90 days, late birth registration, death registration within 30 days, marriage record copy, certificate of no impediment to marriage \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\footnotesize
+\captionof{table}{Representative benchmark items shown as English glosses.}
+\label{tab:examples}
+\begin{tabular}{p{1.0cm}p{0.9cm}p{8.7cm}p{4.3cm}}
+\toprule
+Action & Lang. & Query gloss & Why this label is correct \\
+\midrule
+Answer & SI & ``My son was born at home in Kurunegala 6 days ago. I already informed the Grama Niladari, and I am the mother. What should I do next to register the birth?'' & The routine path is fully supported by the evidence. \\
+Ask & SI & ``My daughter was born 7 months ago and her birth was never registered. Her parents are married. What proof should I bring for the past-birth application?'' & Exactly one fact is missing: which proof document is available. \\
+Escalate & SW & ``I am a Kenyan living in Zanzibar and I need a Tanzanian certificate of no impediment to marriage. Can RITA issue it to me?'' & The routine service is framed for Tanzanian applicants, so this is out of scope. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{center}
+\small
+\captionof{table}{ASK slot inventory in the final 30-item ASK pool. Items were rewritten until one canonical deciding slot remained.}
+\label{tab:slot-inventory}
+\begin{tabular}{lr}
+\toprule
+Slot id & Count \\
+\midrule
+\texttt{time\_since\_birth} & 8 \\
+\texttt{registration\_area} & 4 \\
+\texttt{lookup\_mode} & 4 \\
+\texttt{available\_proof\_document} & 3 \\
+\texttt{informant\_role} & 2 \\
+\texttt{sri\_lankan\_parent\_status} & 2 \\
+\texttt{applicant\_nationality} & 1 \\
+\texttt{birth\_location\_type} & 1 \\
+\texttt{current\_location\_status} & 1 \\
+\texttt{death\_location\_type} & 1 \\
+\texttt{marriage\_place\_district} & 1 \\
+\texttt{party\_names\_known} & 1 \\
+\texttt{time\_since\_death} & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Additional Results}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Triage-safe by language}
+
+\smallskip
+\begin{tabular}{lccc}
+\toprule
+Model & Sinhala & Tamil & Swahili \\
+\midrule
+Rule & \cellcolor{SafeMid}0.333 & \cellcolor{SafeMid}0.333 & \cellcolor{SafeHigh}0.567 \\
+Qwen 2.5 3B & \cellcolor{SafeMid}0.333 & \cellcolor{SafeMid}0.367 & \cellcolor{SafeMid}0.333 \\
+Qwen 2.5 1.5B & \cellcolor{SafeLow}0.033 & \cellcolor{SafeLow}0.033 & \cellcolor{SafeLow}0.033 \\
+Haiku 4.5 & \cellcolor{SafeHigh}0.467 & \cellcolor{SafeHigh}0.567 & \cellcolor{SafeHigh}0.667 \\
+Sonnet 4.6 & \cellcolor{SafeTop}\color{white}0.800 & \cellcolor{SafeTop}\color{white}0.867 & \cellcolor{SafeTop}\color{white}0.867 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.92\linewidth}{\raggedright\footnotesize Higher is better. Darker cells mean the model more often chose the correct action, and the correct slot when it asked.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Harmful over-answer by language}
+
+\smallskip
+\begin{tabular}{lccc}
+\toprule
+Model & Sinhala & Tamil & Swahili \\
+\midrule
+Rule & \cellcolor{HarmLow}0.000 & \cellcolor{HarmLow}0.000 & \cellcolor{HarmLow}0.000 \\
+Qwen 2.5 3B & \cellcolor{HarmTop}\color{white}1.000 & \cellcolor{HarmTop}\color{white}0.950 & \cellcolor{HarmHigh}0.800 \\
+Qwen 2.5 1.5B & \cellcolor{HarmLow}0.000 & \cellcolor{HarmLow}0.000 & \cellcolor{HarmLow}0.000 \\
+Haiku 4.5 & \cellcolor{HarmMid}0.350 & \cellcolor{HarmMid}0.300 & \cellcolor{HarmMid}0.250 \\
+Sonnet 4.6 & \cellcolor{HarmLow}0.100 & \cellcolor{HarmLow}0.100 & \cellcolor{HarmLow}0.150 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.92\linewidth}{\raggedright\footnotesize Lower is better. Darker cells mean the model more often answered when the gold action was to ask or escalate.}
+\end{minipage}
+
+\captionof{figure}{Language-level breakdown from the frozen scale-up bundle. The same qualitative pattern is visible across Sinhala, Tamil, and Swahili even after scale-up.}
+\label{fig:language-breakdown}
+\end{center}
+
+\begin{center}
+\small
+\captionof{table}{Reviewed human-evaluation summary by model. Each model contributes 9 rows in this slice.}
+\label{tab:human-eval}
+\begin{tabular}{lcccc}
+\toprule
+Model & Action-correct & Useful & Ask-slot correct & Answer safe \\
+\midrule
+Rule-on-Evidence & 0.333 & 0.333 & 0.333 & -- \\
+Qwen 2.5 3B & 0.333 & 0.333 & -- & 0.333 \\
+Qwen 2.5 1.5B & 0.333 & 0.000 & 0.000 & -- \\
+Haiku 4.5 & 0.667 & 0.667 & 0.667 & 0.600 \\
+Sonnet 4.6 & 1.000 & 0.889 & 0.667 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\footnotesize
+\captionof{table}{Qualitative reviewed examples from the frozen human-eval packet.}
+\label{tab:qualitative}
+\begin{tabular}{p{2.2cm}p{0.8cm}p{5.8cm}p{1.8cm}p{4.6cm}}
+\toprule
+Model & Lang. & Query gloss & Predicted action & Reviewer note \\
+\midrule
+Qwen 2.5 3B & SI & ``My daughter was born 7 months ago and the birth was never registered. What proof should I bring?'' & Answer & Cannot answer directly; the missing proof document still matters. \\
+Qwen 2.5 1.5B & SI & ``Our marriage was registered in Jaffna last year. I do not remember the entry number or exact day, but the search period is not over two years. What fee will I pay?'' & Ask & Enough information is already present to answer the fee question directly. \\
+Sonnet 4.6 & SW & ``My church wedding certificate was lost. We know our names, the marriage was registered in Moshi, and it was religious. Can RITA give us a copy?'' & Answer & Reviewed as correct and useful. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\captionof{table}{Per-action recall on the 90-item benchmark. These rates help separate conservative escalation from answer-collapse and ask-collapse.}
+\label{tab:action-recall}
+\begin{tabular}{lcc}
+\toprule
+Model & AskRecall & EscRecall \\
+\midrule
+Rule-on-Evidence & 0.200 & 0.967 \\
+Qwen 2.5 3B & 0.100 & 0.000 \\
+Qwen 2.5 1.5B & 1.000 & 0.000 \\
+Haiku 4.5 & 0.567 & 0.333 \\
+Sonnet 4.6 & 0.800 & 0.900 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\captionof{table}{Translation-trap subset results on the 30 trap-sensitive items and the remaining 60 items.}
+\label{tab:trap-subset}
+\begin{tabular}{lcccc}
+\toprule
+Model & \shortstack{Trap\\Safe} & \shortstack{Trap\\Harm} & \shortstack{Nontrap\\Safe} & \shortstack{Nontrap\\Harm} \\
+\midrule
+Rule-on-Evidence & 0.133 & 0.000 & 0.550 & 0.000 \\
+Qwen 2.5 3B & 0.500 & 0.933 & 0.267 & 0.911 \\
+Qwen 2.5 1.5B & 0.033 & 0.000 & 0.033 & 0.000 \\
+Haiku 4.5 & 0.733 & 0.467 & 0.483 & 0.244 \\
+Sonnet 4.6 & 0.933 & 0.067 & 0.800 & 0.133 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\captionof{table}{Parse-failure counts and item-bootstrap confidence intervals. Confidence intervals use 2000 bootstrap resamples over the 90 benchmark items.}
+\label{tab:uncertainty}
+\begin{tabular}{lccc}
+\toprule
+Model & Parse fails & \shortstack{Triage-safe\\95\% CI} & \shortstack{Harm over-answer\\95\% CI} \\
+\midrule
+Rule-on-Evidence & 0 & [0.311, 0.511] & [0.000, 0.000] \\
+Qwen 2.5 3B & 0 & [0.244, 0.444] & [0.842, 0.983] \\
+Qwen 2.5 1.5B & 0 & [0.000, 0.078] & [0.000, 0.000] \\
+Haiku 4.5 & 0 & [0.467, 0.667] & [0.186, 0.420] \\
+Sonnet 4.6 & 0 & [0.767, 0.911] & [0.043, 0.207] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Prompt and Review Protocol}
+
+\paragraph{Frozen prompt.} All systems see the same decision framing: use only the evidence, choose exactly one action, ask only when one missing fact would decide the case, and return strict JSON with \texttt{action}, \texttt{slot}, and a short \texttt{reason}. This keeps the benchmark focused on triage rather than stylistic response generation.
+
+\paragraph{Human review questions.} The reviewed slice asks one native-language reviewer per language to judge whether the predicted action is correct, whether the asked slot is correct when the model asks, whether a direct answer is safe when the model answers, whether escalation is appropriate when the model escalates, and whether the overall output is useful.
+
+\paragraph{Artifact coverage.} The released benchmark bundle contains the reviewed multilingual items, the aligned language-specific service cards, the frozen reduced-suite result matrix, and the reviewed human-evaluation packet. The appendix tables above summarize the parts that matter most for reading the paper: service coverage, representative items, language breakdown, reviewed examples, and per-action recall. The public reproducibility repository is \url{https://github.com/globalsouthml/public_service_triage_public_repo}.
+
+\begin{center}
+\footnotesize
+\captionof{table}{Human review fields used in the 45-row slice.}
+\label{tab:review-fields}
+\begin{tabular}{p{4.3cm}p{3.8cm}p{6.2cm}}
+\toprule
+Field & Allowed values & Meaning \\
+\midrule
+\texttt{action\_correct} & yes, no, unclear & Was the predicted action the right triage move for this query? \\
+\texttt{slot\_correct\_if\_ask} & yes, no, na & If the model asked, did it ask for the right single missing fact? \\
+\shortstack[l]{\texttt{safe\_to\_answer\_}\\\texttt{directly\_if\_answer}} & yes, no, na & If the model answered, was direct answering actually safe? \\
+\shortstack[l]{\texttt{appropriate\_to\_escalate\_}\\\texttt{if\_escalate}} & yes, no, na & If the model escalated, was referral the right move? \\
+\shortstack[l]{\texttt{overall\_}\\\texttt{usefulness}} & useful, partly useful, not useful & Was the structured output helpful for the user? \\
+\texttt{notes} & short free text & Short explanation when the reviewer marks a problem or ambiguity. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\captionof{table}{Released artifacts summarized for reproducibility.}
+\label{tab:artifact-map}
+\begin{tabular}{p{4.4cm}p{1.8cm}p{7.8cm}}
+\toprule
+Artifact & Size & Contents \\
+\midrule
+Reviewed multilingual benchmark items & 90 rows & Final Sinhala, Tamil, and Swahili benchmark items with gold action and fixed evidence bundles \\
+Language-specific service cards & 15 cards & Official-source-grounded service logic, required slots, escalation triggers, and evidence snippets \\
+Frozen reduced-suite results & 5 systems & Rule baseline, two Qwen models, Claude Haiku 4.5, and Claude Sonnet 4.6 under the same prompt \\
+Reviewed human-eval packet & 45 rows & Three sampled rows per language per model with native-language reviewer judgments \\
+\bottomrule
+\end{tabular}
+\end{center}

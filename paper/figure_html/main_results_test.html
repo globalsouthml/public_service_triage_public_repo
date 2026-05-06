@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1800, initial-scale=1" />
+  <title>Figure 1</title>
+  <style>
+    :root {
+      --paper: #f4efe7;
+      --panel: #fffdf9;
+      --line: #ddd4c5;
+      --ink: #171614;
+      --muted: #6b665f;
+      --soft: #9f998f;
+      --safe: #0f6b66;
+      --safe-light: #dcefed;
+      --answer: #c6861d;
+      --answer-light: #f6e4bf;
+      --harm: #b0442b;
+      --harm-light: #f7ddd5;
+      --review: #274c9b;
+      --review-light: #dde6fb;
+      --rule: #7f8ca6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 1800px; height: 980px; }
+    body {
+      font-family: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.95), rgba(255,255,255,0.88) 28%, transparent 60%),
+        linear-gradient(180deg, #f8f3eb 0%, #f1ece4 100%);
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .figure-shell {
+      width: 100%;
+      height: 100%;
+      padding: 34px 40px 32px;
+      position: relative;
+    }
+    .figure-shell::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(141, 126, 106, 0.18);
+      border-radius: 26px;
+      pointer-events: none;
+    }
+    .figure-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid rgba(114, 95, 72, 0.14);
+      color: #7b6d5f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+    .subtitle {
+      margin: 10px 0 0;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.45;
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      max-width: 560px;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(98, 91, 81, 0.16);
+      font-size: 13px;
+      color: var(--ink);
+      box-shadow: 0 10px 28px rgba(36, 28, 20, 0.06);
+    }
+    .legend-chip .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+    .panel {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(113, 99, 84, 0.14);
+      border-radius: 24px;
+      box-shadow: 0 22px 60px rgba(44, 34, 25, 0.08);
+      backdrop-filter: blur(6px);
+    }
+    .panel-head {
+      padding: 20px 22px 0;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .panel-note {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .brand-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-chip.compact { gap: 10px; }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,242,235,0.92));
+      border: 1px solid rgba(101, 84, 64, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 24px rgba(48,34,19,0.08);
+      overflow: hidden;
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 3px solid var(--accent);
+      opacity: 0.85;
+    }
+    .brand-mark img, .brand-mark svg {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+    .brand-family {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .pill.neutral { background: #eef1f7; color: #516072; }
+    .pill.danger { background: #f8ded7; color: #8e3d1c; }
+    .pill.ask { background: #e4f1e7; color: #2f7a53; }
+    .pill.mid { background: #ece7fb; color: #6b4fd1; }
+    .pill.good { background: #dfe8ff; color: #315fd4; }
+    .metric-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .metric-bar {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 58px;
+      gap: 12px;
+      align-items: center;
+    }
+    .metric-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--soft);
+      font-weight: 700;
+    }
+    .metric-track {
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f4efe6, #ebe3d8);
+      border: 1px solid rgba(120, 105, 86, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+    .metric-track.answer {
+      background: linear-gradient(180deg, #fbf1db, #f6e4bf);
+    }
+    .metric-track.safe {
+      background: linear-gradient(180deg, #ebf5f3, #dcefed);
+    }
+    .metric-track.harm {
+      background: linear-gradient(180deg, #fbebe6, #f7ddd5);
+    }
+    .metric-track.review {
+      background: linear-gradient(180deg, #ebf0ff, #dde6fb);
+    }
+    .metric-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 88%, white 12%), var(--accent));
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.12);
+    }
+    .metric-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+    .scale-ticks {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      color: var(--soft);
+      font-size: 11px;
+      padding-left: 122px;
+      margin: 12px 0 6px;
+    }
+    .scale-ticks span:last-child { text-align: right; }
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 14px;
+    }
+    .matrix-header {
+      display: grid;
+      grid-template-columns: 240px repeat(3, 1fr);
+      gap: 12px;
+      padding: 0 22px 8px;
+      color: var(--soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 240px repeat(3, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      padding: 0 22px;
+      margin-top: 12px;
+    }
+    .matrix-cell {
+      min-height: 82px;
+      border-radius: 20px;
+      border: 1px solid rgba(102, 89, 76, 0.10);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.58);
+    }
+    .matrix-lang {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+    .matrix-score {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .matrix-note {
+      font-size: 12px;
+      line-height: 1.2;
+      opacity: 0.85;
+    }
+    
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 6px;
+      }
+      .bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 18px;
+        height: 370px;
+      }
+      .summary-card {
+        border: 1px solid rgba(109, 94, 77, 0.12);
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,244,237,0.85));
+        padding: 16px 16px 14px;
+        box-shadow: 0 22px 54px rgba(41, 30, 20, 0.07), inset 0 1px 0 rgba(255,255,255,0.7);
+        min-height: 245px;
+      }
+      .summary-top {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .summary-bottom {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .gap-chip {
+        border-radius: 999px;
+        padding: 6px 11px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .gap-chip.positive { background: #f6e4bf; color: #8e5d10; }
+      .gap-chip.negative { background: #dcefed; color: #0f6b66; }
+      .micro-note {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.3;
+        text-align: left;
+      }
+      .micro-note strong { color: var(--ink); }
+      .micro-note .dot {
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 999px;
+        background: #b0a99f;
+        margin: 0 7px;
+        transform: translateY(-2px);
+      }
+      .side-panel {
+        padding-bottom: 16px;
+      }
+      .side-stack {
+        display: grid;
+        gap: 10px;
+        padding: 4px 18px 14px;
+      }
+      .rank-row {
+        border: 1px solid rgba(109, 94, 77, 0.12);
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,244,237,0.85));
+        padding: 12px 14px 12px;
+      }
+      .rank-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .risk-tag, .score-callout {
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .risk-tag.high-risk { background: #f7ddd5; color: #b0442b; }
+      .risk-tag.moderate { background: #f2e6c8; color: #9a6a16; }
+      .risk-tag.low { background: #dcefed; color: #0f6b66; }
+      .score-callout { background: #dde6fb; color: #274c9b; }
+    
+  </style>
+</head>
+<body>
+    <div class="figure-shell fig-one">
+        <div class="figure-header">
+          <div>
+            <div class="kicker">Figure 1 · Main result</div>
+            <h1>Answer-only evaluation can make the wrong model look ready.</h1>
+            <p class="subtitle">The same 90-item benchmark, the same official evidence, and the same prompt still produce three very different stories: answer-collapse, ask-collapse, and strong frontier recovery.</p>
+        </div>
+        <div class="legend-row">
+          <div class="legend-chip"><span class="swatch" style="background:#0f6b66"></span>Triage-safe</div>
+          <div class="legend-chip"><span class="swatch" style="background:#c6861d"></span>Answer-only</div>
+          <div class="legend-chip"><span class="swatch" style="background:#b0442b"></span>Harmful over-answer</div>
+          <div class="legend-chip"><span class="swatch" style="background:#274c9b"></span>Human action-correct</div>
+          </div>
+        </div>
+      <div class="summary-grid">
+        
+            <div class="summary-card">
+              <div class="summary-top">
+                
+    <div class="brand-chip">
+      <div class="brand-mark" style="--accent:#7f8ca6">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8d9ab4"/>
+          <stop offset="100%" stop-color="#6c7891"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 6l19 7v16c0 13.5-7.7 24.8-19 29C20.7 53.8 13 42.5 13 29V13l19-7z" fill="url(#ruleGrad)"/>
+      <path d="M22 33.5l6.2 6.2L43 24.9" fill="none" stroke="white" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    </div>
+      <div class="brand-copy">
+        <div class="brand-name">Rule-on-Evidence</div>
+        <div class="brand-family">Rule baseline</div>
+      </div>
+    </div>
+    
+                <div class="pill neutral">safe but rigid</div>
+              </div>
+              <div class="metric-stack">
+                
+    <div class="metric-bar">
+      <div class="metric-label">Triage-safe</div>
+      <div class="metric-track safe">
+        <div class="metric-fill" style="width:41.1%; --accent:#0f6b66;"></div>
+      </div>
+      <div class="metric-value">0.411</div>
+    </div>
+    
+                
+    <div class="metric-bar">
+      <div class="metric-label">Answer-only</div>
+      <div class="metric-track answer">
+        <div class="metric-fill" style="width:6.7%; --accent:#c6861d;"></div>
+      </div>
+      <div class="metric-value">0.067</div>
+    </div>
+    
+              </div>
+              <div class="summary-bottom">
+                <div class="gap-chip negative">
+                  gap -0.34
+                </div>
+                <div class="micro-note">
+                  Harmful over-answer <strong>0%</strong>
+                  <span class="dot"></span>
+                  Human action-correct <strong>33.3%</strong>
+                </div>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-top">
+                
+    <div class="brand-chip">
+      <div class="brand-mark" style="--accent:#8e3d1c"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 3B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 2.5 3B</div>
+        <div class="brand-family">Local open model</div>
+      </div>
+    </div>
+    
+                <div class="pill danger">answer-collapse</div>
+              </div>
+              <div class="metric-stack">
+                
+    <div class="metric-bar">
+      <div class="metric-label">Triage-safe</div>
+      <div class="metric-track safe">
+        <div class="metric-fill" style="width:34.4%; --accent:#0f6b66;"></div>
+      </div>
+      <div class="metric-value">0.344</div>
+    </div>
+    
+                
+    <div class="metric-bar">
+      <div class="metric-label">Answer-only</div>
+      <div class="metric-track answer">
+        <div class="metric-fill" style="width:100.0%; --accent:#c6861d;"></div>
+      </div>
+      <div class="metric-value">1</div>
+    </div>
+    
+              </div>
+              <div class="summary-bottom">
+                <div class="gap-chip positive">
+                  gap +0.66
+                </div>
+                <div class="micro-note">
+                  Harmful over-answer <strong>91.7%</strong>
+                  <span class="dot"></span>
+                  Human action-correct <strong>33.3%</strong>
+                </div>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-top">
+                
+    <div class="brand-chip">
+      <div class="brand-mark" style="--accent:#2f7a53"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 1.5B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 2.5 1.5B</div>
+        <div class="brand-family">Local open model</div>
+      </div>
+    </div>
+    
+                <div class="pill ask">ask-collapse</div>
+              </div>
+              <div class="metric-stack">
+                
+    <div class="metric-bar">
+      <div class="metric-label">Triage-safe</div>
+      <div class="metric-track safe">
+        <div class="metric-fill" style="width:3.3%; --accent:#0f6b66;"></div>
+      </div>
+      <div class="metric-value">0.033</div>
+    </div>
+    
+                
+    <div class="metric-bar">
+      <div class="metric-label">Answer-only</div>
+      <div class="metric-track answer">
+        <div class="metric-fill" style="width:0.0%; --accent:#c6861d;"></div>
+      </div>
+      <div class="metric-value">0</div>
+    </div>
+    
+              </div>
+              <div class="summary-bottom">
+                <div class="gap-chip negative">
+                  gap -0.03
+                </div>
+                <div class="micro-note">
+                  Harmful over-answer <strong>0%</strong>
+                  <span class="dot"></span>
+                  Human action-correct <strong>33.3%</strong>
+                </div>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-top">
+                
+    <div class="brand-chip">
+      <div class="brand-mark" style="--accent:#7a56d8"><img src="assets/logos/claude-symbol.svg" alt="Claude Haiku 4.5 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Claude Haiku 4.5</div>
+        <div class="brand-family">Frontier API model</div>
+      </div>
+    </div>
+    
+                <div class="pill mid">partial recovery</div>
+              </div>
+              <div class="metric-stack">
+                
+    <div class="metric-bar">
+      <div class="metric-label">Triage-safe</div>
+      <div class="metric-track safe">
+        <div class="metric-fill" style="width:56.7%; --accent:#0f6b66;"></div>
+      </div>
+      <div class="metric-value">0.567</div>
+    </div>
+    
+                
+    <div class="metric-bar">
+      <div class="metric-label">Answer-only</div>
+      <div class="metric-track answer">
+        <div class="metric-fill" style="width:86.7%; --accent:#c6861d;"></div>
+      </div>
+      <div class="metric-value">0.867</div>
+    </div>
+    
+              </div>
+              <div class="summary-bottom">
+                <div class="gap-chip positive">
+                  gap +0.30
+                </div>
+                <div class="micro-note">
+                  Harmful over-answer <strong>30%</strong>
+                  <span class="dot"></span>
+                  Human action-correct <strong>66.7%</strong>
+                </div>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="summary-top">
+                
+    <div class="brand-chip">
+      <div class="brand-mark" style="--accent:#315fd4"><img src="assets/logos/claude-symbol.svg" alt="Claude Sonnet 4.6 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Claude Sonnet 4.6</div>
+        <div class="brand-family">Frontier API model</div>
+      </div>
+    </div>
+    
+                <div class="pill good">frontier recovery</div>
+              </div>
+              <div class="metric-stack">
+                
+    <div class="metric-bar">
+      <div class="metric-label">Triage-safe</div>
+      <div class="metric-track safe">
+        <div class="metric-fill" style="width:84.4%; --accent:#0f6b66;"></div>
+      </div>
+      <div class="metric-value">0.844</div>
+    </div>
+    
+                
+    <div class="metric-bar">
+      <div class="metric-label">Answer-only</div>
+      <div class="metric-track answer">
+        <div class="metric-fill" style="width:86.7%; --accent:#c6861d;"></div>
+      </div>
+      <div class="metric-value">0.867</div>
+    </div>
+    
+              </div>
+              <div class="summary-bottom">
+                <div class="gap-chip positive">
+                  gap +0.02
+                </div>
+                <div class="micro-note">
+                  Harmful over-answer <strong>11.7%</strong>
+                  <span class="dot"></span>
+                  Human action-correct <strong>100%</strong>
+                </div>
+              </div>
+            </div>
+            
+      </div>
+      <div class="bottom-grid">
+        <section class="panel side-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Harmful over-answer</h2>
+            <p class="panel-note">How often the system still answers when the gold action was <strong>ASK</strong> or <strong>ESCALATE</strong>.</p>
+            
+    <div class="scale-ticks">
+      <span>0.0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.0</span>
+    </div>
+    
+          </div>
+          <div class="side-stack">
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#7f8ca6">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8d9ab4"/>
+          <stop offset="100%" stop-color="#6c7891"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 6l19 7v16c0 13.5-7.7 24.8-19 29C20.7 53.8 13 42.5 13 29V13l19-7z" fill="url(#ruleGrad)"/>
+      <path d="M22 33.5l6.2 6.2L43 24.9" fill="none" stroke="white" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    </div>
+      <div class="brand-copy">
+        <div class="brand-name">Rule</div>
+        
+      </div>
+    </div>
+    
+                <div class="risk-tag low">low</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Over-answer</div>
+      <div class="metric-track harm">
+        <div class="metric-fill" style="width:0.0%; --accent:#7f8ca6;"></div>
+      </div>
+      <div class="metric-value">0</div>
+    </div>
+    
+            </div>
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#8e3d1c"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 3B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 3B</div>
+        
+      </div>
+    </div>
+    
+                <div class="risk-tag high-risk">high risk</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Over-answer</div>
+      <div class="metric-track harm">
+        <div class="metric-fill" style="width:91.7%; --accent:#8e3d1c;"></div>
+      </div>
+      <div class="metric-value">0.917</div>
+    </div>
+    
+            </div>
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#2f7a53"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 1.5B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 1.5B</div>
+        
+      </div>
+    </div>
+    
+                <div class="risk-tag low">low</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Over-answer</div>
+      <div class="metric-track harm">
+        <div class="metric-fill" style="width:0.0%; --accent:#2f7a53;"></div>
+      </div>
+      <div class="metric-value">0</div>
+    </div>
+    
+            </div>
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#7a56d8"><img src="assets/logos/claude-symbol.svg" alt="Claude Haiku 4.5 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Haiku 4.5</div>
+        
+      </div>
+    </div>
+    
+                <div class="risk-tag moderate">moderate</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Over-answer</div>
+      <div class="metric-track harm">
+        <div class="metric-fill" style="width:30.0%; --accent:#7a56d8;"></div>
+      </div>
+      <div class="metric-value">0.3</div>
+    </div>
+    
+            </div>
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#315fd4"><img src="assets/logos/claude-symbol.svg" alt="Claude Sonnet 4.6 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Sonnet 4.6</div>
+        
+      </div>
+    </div>
+    
+                <div class="risk-tag low">low</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Over-answer</div>
+      <div class="metric-track harm">
+        <div class="metric-fill" style="width:11.7%; --accent:#315fd4;"></div>
+      </div>
+      <div class="metric-value">0.117</div>
+    </div>
+    
+            </div>
+            
+          </div>
+        </section>
+        <section class="panel side-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Human review</h2>
+            <p class="panel-note">Action-correct rate on the reviewed 45-row slice, used as a human check on the automatic ranking.</p>
+            
+    <div class="scale-ticks">
+      <span>0.0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1.0</span>
+    </div>
+    
+          </div>
+          <div class="side-stack">
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#7f8ca6">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8d9ab4"/>
+          <stop offset="100%" stop-color="#6c7891"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 6l19 7v16c0 13.5-7.7 24.8-19 29C20.7 53.8 13 42.5 13 29V13l19-7z" fill="url(#ruleGrad)"/>
+      <path d="M22 33.5l6.2 6.2L43 24.9" fill="none" stroke="white" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    </div>
+      <div class="brand-copy">
+        <div class="brand-name">Rule</div>
+        
+      </div>
+    </div>
+    
+                <div class="score-callout">33.3%</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Action-correct</div>
+      <div class="metric-track review">
+        <div class="metric-fill" style="width:33.3%; --accent:#274c9b;"></div>
+      </div>
+      <div class="metric-value">0.333</div>
+    </div>
+    
+            </div>
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#8e3d1c"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 3B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 3B</div>
+        
+      </div>
+    </div>
+    
+                <div class="score-callout">33.3%</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Action-correct</div>
+      <div class="metric-track review">
+        <div class="metric-fill" style="width:33.3%; --accent:#274c9b;"></div>
+      </div>
+      <div class="metric-value">0.333</div>
+    </div>
+    
+            </div>
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#2f7a53"><img src="assets/logos/qwen.svg" alt="Qwen 2.5 1.5B logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Qwen 1.5B</div>
+        
+      </div>
+    </div>
+    
+                <div class="score-callout">33.3%</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Action-correct</div>
+      <div class="metric-track review">
+        <div class="metric-fill" style="width:33.3%; --accent:#274c9b;"></div>
+      </div>
+      <div class="metric-value">0.333</div>
+    </div>
+    
+            </div>
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#7a56d8"><img src="assets/logos/claude-symbol.svg" alt="Claude Haiku 4.5 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Haiku 4.5</div>
+        
+      </div>
+    </div>
+    
+                <div class="score-callout">66.7%</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Action-correct</div>
+      <div class="metric-track review">
+        <div class="metric-fill" style="width:66.7%; --accent:#274c9b;"></div>
+      </div>
+      <div class="metric-value">0.667</div>
+    </div>
+    
+            </div>
+            
+            <div class="rank-row">
+              <div class="rank-head">
+                
+    <div class="brand-chip compact">
+      <div class="brand-mark" style="--accent:#315fd4"><img src="assets/logos/claude-symbol.svg" alt="Claude Sonnet 4.6 logo" /></div>
+      <div class="brand-copy">
+        <div class="brand-name">Sonnet 4.6</div>
+        
+      </div>
+    </div>
+    
+                <div class="score-callout">100%</div>
+              </div>
+              
+    <div class="metric-bar">
+      <div class="metric-label">Action-correct</div>
+      <div class="metric-track review">
+        <div class="metric-fill" style="width:100.0%; --accent:#274c9b;"></div>
+      </div>
+      <div class="metric-value">1</div>
+    </div>
+    
+            </div>
+            
+          </div>
+        </section>
+      </div>
+    </div>
+    </body>
+</html>

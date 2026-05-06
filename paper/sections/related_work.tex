@@ -1,0 +1,15 @@
+\section{Related Work}
+
+This draft will position the paper at the intersection of four lines of work.
+
+First, multilingual and low-resource evaluation has highlighted the mismatch between English-centric progress claims and real-world performance in underrepresented languages. We will situate our benchmark within this literature, with a focus on datasets that study question answering, information access, or public-facing NLP tasks in low-resource settings.
+
+Second, recent work on abstention, refusal, and uncertainty in language models shows that answering is not always the right behavior. Our framing is narrower and more deployment-oriented: instead of binary answer versus abstain, we evaluate a ternary action space where asking for one missing fact is distinct from escalating an exceptional case.
+
+Third, document-grounded and retrieval-grounded benchmarks provide a useful methodological anchor because they separate reasoning from open-ended world knowledge. Our benchmark follows this spirit by attaching each query to a short official evidence bundle.
+
+Fourth, domain-specific benchmarks for governance, policy, and civic services show the value of locally relevant evaluation. Our main delta is the combination of low-resource language focus, public-service navigation, triage-aware labels, and document grounding.
+
+% TODO:
+% 1. Add 4--6 citations across multilingual QA, abstention, document-grounded evaluation, and policy/public-service benchmarks.
+% 2. Verify whether a close prior already uses an answer/ask/escalate formulation in low-resource settings.
